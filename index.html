@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Aren't You Making Sales Yet? | Free Quiz</title>
+  <meta name="description" content="A free 2-minute quiz that reveals exactly what's blocking your sales — and your super power for getting unstuck." />
+  <meta property="og:title" content="Why Aren't You Making Sales Yet? | Free Quiz" />
+  <meta property="og:description" content="Honest answers for women who are doing the work but not seeing results. Free 2-minute quiz." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #FAFAF8; color: #1A1007; -webkit-font-smoothing: antialiased; }
+
+    /* ── Header ── */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 56px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250,250,248,.94); backdrop-filter: blur(16px);
+      border-bottom: 1px solid #EDE8E3;
+    }
+    .logo { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .05em; color: #1A1007; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .logo-dot { width: 7px; height: 7px; background: #2AACAC; border-radius: 50%; }
+    .header-right { font-size: 12px; color: #9C8E86; font-weight: 500; }
+
+    /* ── Pill badge ── */
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid #E0D8D2; border-radius: 99px;
+      padding: 6px 14px 6px 10px;
+      font-size: 13px; color: #6B5D55; font-weight: 500; margin-bottom: 28px;
+    }
+    .pill-dot { width: 6px; height: 6px; background: #2AACAC; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #4D2E8C; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 15px;
+      padding: 14px 24px; border-radius: 99px; border: none; cursor: pointer;
+      transition: background .15s, transform .12s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #3D2270; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: #1A1007;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 15px;
+      padding: 14px 22px; border-radius: 99px;
+      border: 1.5px solid #D5CCC5; cursor: pointer;
+      transition: border-color .15s, background .15s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: #1A1007; background: rgba(26,16,7,.03); }
+
+    .btn-orange {
+      display: block; width: 100%;
+      background: #2AACAC; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 16px;
+      padding: 15px 24px; border-radius: 10px; border: none; cursor: pointer;
+      text-align: center; text-decoration: none;
+      box-shadow: 0 4px 18px rgba(42,172,172,.22);
+      transition: opacity .15s, transform .12s;
+    }
+    .btn-orange:hover:not(:disabled) { opacity: .9; transform: translateY(-1px); }
+    .btn-orange:disabled { opacity: .28; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-ghost {
+      background: transparent; color: #9C8E86;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 13px;
+      padding: 10px 0; border: none; cursor: pointer; width: auto;
+      transition: color .15s;
+    }
+    .btn-ghost:hover { color: #5C4840; }
+
+    /* ── Answer cards ── */
+    .answer-card {
+      background: #fff; border: 1.5px solid #E8E2DC;
+      border-radius: 12px; padding: 14px 18px; cursor: pointer;
+      color: #4A3C35; font-size: 15px; font-family: 'DM Sans', sans-serif;
+      width: 100%; text-align: left; margin-bottom: 9px;
+      display: flex; align-items: flex-start; gap: 13px; line-height: 1.6;
+      transition: border-color .14s, background .14s, box-shadow .14s, transform .1s;
+      box-shadow: 0 1px 3px rgba(26,16,7,.04);
+    }
+    .answer-card:hover { border-color: #2AACAC; background: #F0FAFA; transform: translateX(2px); box-shadow: 0 2px 10px rgba(42,172,172,.1); }
+    .answer-card.selected { border-color: #2AACAC; background: #E8F6F6; color: #1A1007; box-shadow: 0 2px 12px rgba(42,172,172,.13); }
+
+    .radio { width: 20px; height: 20px; min-width: 20px; border: 2px solid #D5CCC5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; transition: border-color .14s, background .14s; }
+    .radio-dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; opacity: 0; transition: opacity .14s; }
+    .answer-card.selected .radio { border-color: #2AACAC; background: #2AACAC; }
+    .answer-card.selected .radio-dot { opacity: 1; }
+
+    /* ── Progress ── */
+    .progress-track { background: #EDE8E3; border-radius: 99px; height: 3px; width: 100%; margin-bottom: 36px; }
+    .progress-fill { background: #2AACAC; border-radius: 99px; height: 3px; transition: width .38s ease; }
+
+    /* ── Result boxes ── */
+    .block-box { border-radius: 12px; padding: 20px 22px; margin-bottom: 10px; }
+    .block-label { font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 9px; opacity: .6; }
+    .block-text { font-size: 14px; line-height: 1.78; color: #5C4840; }
+    .tip-row { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #6B5047; line-height: 1.7; margin-bottom: 12px; }
+    .tip-dot { width: 5px; height: 5px; border-radius: 50%; background: #2AACAC; flex-shrink: 0; margin-top: 9px; }
+
+    /* ── Misc ── */
+    .divider { border: none; border-top: 1px solid #EDE8E3; margin: 24px 0; }
+    .fade-in { animation: fi .28s ease; }
+    @keyframes fi { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Landing layout ── */
+    .landing { padding-top: 56px; }
+
+    /* Hero — full width, left-aligned editorial */
+    .hero-wrap { max-width: 760px; margin: 0 auto; padding: 72px 32px 56px; }
+    @media (max-width: 600px) { .hero-wrap { padding: 48px 20px 40px; } }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 7vw, 68px); line-height: 1.06; font-weight: 700;
+      margin-bottom: 22px; color: #1A1007;
+    }
+    .hero-title em { font-style: italic; color: #4D2E8C; }
+    .hero-body { font-size: 17px; color: #6B5D55; line-height: 1.82; margin-bottom: 36px; max-width: 520px; }
+    .hero-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hero-trust { font-size: 12px; color: #B09A90; }
+
+    /* Resonance strips */
+    .resonance-section { background: #F3F0EC; padding: 52px 32px; }
+    .resonance-inner { max-width: 760px; margin: 0 auto; }
+    .resonance-label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #9C8E86; margin-bottom: 24px; }
+    .resonance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .resonance-grid { grid-template-columns: 1fr; } }
+    .resonance-strip {
+      background: #fff; border-radius: 12px; padding: 18px 20px;
+      display: flex; align-items: flex-start; gap: 14px;
+      border-left: 3px solid #2AACAC;
+    }
+    .resonance-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .resonance-text { font-size: 14px; color: #3D2920; line-height: 1.65; font-weight: 500; }
+    .resonance-sub { font-size: 13px; color: #9C8E86; font-weight: 400; margin-top: 3px; }
+
+    /* Result type teasers */
+    .teasers-section { max-width: 760px; margin: 0 auto; padding: 52px 32px 0; }
+    .teasers-label { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3.5vw, 30px); font-weight: 600; color: #1A1007; margin-bottom: 8px; }
+    .teasers-sub { font-size: 15px; color: #6B5D55; margin-bottom: 24px; }
+    .teasers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .teasers-grid { grid-template-columns: 1fr; } }
+    .teaser-chip {
+      border-radius: 12px; padding: 16px 18px;
+      font-size: 14px; font-weight: 600; line-height: 1.4;
+    }
+    .teaser-sub { font-size: 12px; font-weight: 400; opacity: .75; margin-top: 3px; }
+
+    /* How it works — typographic numbered list */
+    .how-section { max-width: 760px; margin: 0 auto; padding: 52px 32px 64px; }
+    .how-title { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3.5vw, 30px); font-weight: 600; color: #1A1007; margin-bottom: 28px; }
+    .how-row { display: flex; align-items: flex-start; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EDE8E3; }
+    .how-row:last-child { border-bottom: none; }
+    .how-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #E8E2DC; line-height: 1; flex-shrink: 0; width: 44px; }
+    .how-text strong { display: block; font-size: 15px; font-weight: 600; color: #1A1007; margin-bottom: 4px; }
+    .how-text span { font-size: 14px; color: #7A6A62; line-height: 1.65; }
+
+    /* Quiz layout */
+    .quiz-wrap { min-height: 100vh; padding-top: 56px; display: flex; flex-direction: column; justify-content: center; }
+    .quiz-inner { max-width: 500px; margin: 0 auto; padding: 52px 24px 80px; width: 100%; }
+    .q-chip { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: #2AACAC; margin-bottom: 18px; }
+
+    /* Result layout */
+    .result-wrap { min-height: 100vh; padding-top: 56px; }
+    .result-inner { max-width: 520px; margin: 0 auto; padding: 52px 24px 88px; width: 100%; }
+    .result-badge { display: inline-flex; align-items: center; gap: 7px; border-radius: 99px; padding: 5px 13px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
+
+    /* Larushca box */
+    .larushca-box { background: #EDF7F7; border: 1.5px solid rgba(42,172,172,.2); border-radius: 14px; padding: 22px 22px 20px; margin-bottom: 14px; }
+    .author-box { background: #F3F0EC; border-radius: 12px; padding: 18px 20px; margin-top: 16px; font-size: 13px; color: #8C7068; line-height: 1.65; }
+    .author-box strong { color: #3D2920; font-weight: 600; display: block; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#"><span class="logo-dot"></span>BY MK</a>
+  <span class="header-right">Free Quiz</span>
+</header>
+
+<div id="app"></div>
+
+<script>
+var LARUSHCA_URL = 'https://www.skool.com/techconfident/classroom';
+
+var QUESTIONS = [
+  {
+    q: 'Be honest — what\'s actually happening when you sit down to market your online business?',
+    answers: [
+      { text: 'I post regularly but nothing seems to land or connect with people',                   type: 'I'  },
+      { text: 'I spend more time trying to fix the tech than actually showing up',                   type: 'T'  },
+      { text: 'I sit down to do something and end up scrolling instead',                            type: 'F'  },
+      { text: 'I\'m not sure if what I\'m saying is right for the people I want to reach',         type: 'U'  },
+    ]
+  },
+  {
+    q: 'When you see someone in the community making sales, what\'s your honest first reaction?',
+    answers: [
+      { text: 'I\'m doing the same things — why isn\'t it working for me?',                        type: 'I'  },
+      { text: 'I wonder what they have set up behind the scenes that I\'m missing',                 type: 'T'  },
+      { text: 'A mix of inspired and a little defeated, if I\'m honest',                            type: 'F'  },
+      { text: 'I want to know exactly what they said that made someone buy',                        type: 'U'  },
+    ]
+  },
+  {
+    q: 'If you had to pinpoint the main reason you haven\'t made a sale yet, what would it be?',
+    answers: [
+      { text: 'My posts aren\'t reaching or connecting with the right people',                      type: 'I'  },
+      { text: 'Something in my setup isn\'t working and I can\'t figure out what',                 type: 'T'  },
+      { text: 'Fear, mainly. I worry about what people will think',                                 type: 'F'  },
+      { text: 'I\'m not sure what makes my offer different or who it\'s really for',               type: 'U'  },
+    ]
+  },
+  {
+    q: 'What does a typical marketing day actually look like for you right now?',
+    answers: [
+      { text: 'I post something and hope it lands — but it never feels quite right',               type: 'I'  },
+      { text: 'I spend most of it trying to get links, pages or automations to work',              type: 'T'  },
+      { text: 'I think about posting, draft something, then talk myself out of it',                 type: 'F'  },
+      { text: 'I try to write something but I\'m never confident I\'m saying the right thing',     type: 'U'  },
+    ]
+  },
+  {
+    q: 'What would make the single biggest difference to your results right now?',
+    answers: [
+      { text: 'Knowing how to get my content seen by people who actually want to buy',              type: 'I'  },
+      { text: 'Having someone check my setup and tell me what\'s broken',                          type: 'T'  },
+      { text: 'More confidence to put myself out there without second-guessing',                    type: 'F'  },
+      { text: 'A clear message so people instantly understand what I\'m offering',                 type: 'U'  },
+    ]
+  },
+  {
+    q: 'If a trusted friend asked why you haven\'t made a sale yet, what would you say?',
+    answers: [
+      { text: '"I\'m showing up — I\'m just not standing out"',                                    type: 'I'  },
+      { text: '"Honestly, I\'m not even sure my system is set up correctly"',                      type: 'T'  },
+      { text: '"I keep getting in my own way"',                                                     type: 'F'  },
+      { text: '"I\'m not sure my message is landing with the right people"',                       type: 'U'  },
+    ]
+  },
+];
+
+var RESULTS = {
+  I: {
+    type:     'The Invisible Poster',
+    power:    'Your super power: You show up. You\'re consistent. Most people never even get that far — and that matters more than you think.',
+    color:    '#C4614A', bg: '#FDF1EE', border: 'rgba(196,97,74,.2)',
+    headline: 'You\'re doing the work. The problem is you\'re blending in.',
+    blocker:  'When everyone uses the same images, the same captions, the same format — no one stands out. And right now, that includes you. It\'s not your fault. Ready-made content is designed for everyone, which means it speaks to no one in particular.',
+    fix:      'People don\'t buy from programs. They buy from people they feel connected to. Your face, your story, your reason for doing this — that\'s what no one else can copy.',
+    tips: [
+      'Use templated content as a backup, not your main voice — your own words always outperform a graphic',
+      'Post one real thing this week: your why, your opinion, something only you could say',
+      'Consistency matters, but personality is what converts — give people a reason to follow you, not just the offer',
+    ],
+  },
+  T: {
+    type:     'The Tech-Tangled Creator',
+    power:    'Your super power: You care about doing things properly. That attention to detail will pay off once the foundations are right.',
+    color:    '#5B7FA6', bg: '#EEF3F9', border: 'rgba(91,127,166,.2)',
+    headline: 'Your content might be ready. Your system might not be.',
+    blocker:  'Broken links, automations that don\'t fire, funnels that don\'t flow — these kill sales silently. You could have the best message in the world and still make zero sales if something in the backend isn\'t working. Online business systems have a lot of moving parts, and most people are never properly shown how to check them.',
+    fix:      'You need someone to look at your actual setup — not a generic tutorial, but eyes on your pages, your links, your automations — and tell you exactly what needs fixing.',
+    tips: [
+      'Right now, go through your funnel as if you\'re a buyer. Click every link. Does everything actually work?',
+      'Check that your lead capture connects to your email list and automations are triggering',
+      'One fully working system beats ten half-built ones — get one thing running properly before adding more',
+    ],
+  },
+  F: {
+    type:     'The Frozen Starter',
+    power:    'Your super power: You\'re more self-aware than most. Knowing what\'s holding you back is actually the hardest part — and you\'re already there.',
+    color:    '#8B6DAB', bg: '#F4F0F9', border: 'rgba(139,109,171,.2)',
+    headline: 'You know what to do. Fear is the only thing in the way.',
+    blocker:  'Fear has a favourite disguise — it calls itself "not ready yet." It tells you to watch one more tutorial, tweak one more thing, wait until you feel more confident. But confidence doesn\'t come before action. It comes because of it. The women making sales right now were scared too. They posted anyway.',
+    fix:      'You don\'t need more preparation. You need one small, safe action that proves to yourself you can do this — then another, then another. Momentum is built in inches, not miles.',
+    tips: [
+      'Forget the perfect post. Write one sentence about why you started this. Post it today',
+      'Set a rule: if you draft something and talk yourself out of it, post it anyway',
+      'Find one person in the community to check in with — someone who\'ll notice if you go quiet',
+    ],
+  },
+  U: {
+    type:     'The Unclear Communicator',
+    power:    'Your super power: You genuinely want to help people. That care is rare — and when your message clicks, the right buyers will feel it immediately.',
+    color:    '#5A9B7A', bg: '#EEF7F3', border: 'rgba(90,155,122,.2)',
+    headline: 'You\'re speaking to everyone — which means you\'re reaching no one.',
+    blocker:  'When a message tries to speak to everyone, it connects with no one. Generic copy designed for a generic buyer doesn\'t work — because your buyer isn\'t generic, and neither are you. The offer isn\'t the problem. The message around it is.',
+    fix:      'You need to get specific about who you\'re talking to, what their exact frustration is, and how your offer solves it in a way that feels personal. When the message is right, the right people self-select.',
+    tips: [
+      'Write this: "I help [specific person] who [specific struggle] to [specific outcome]" — make every post speak to that one person',
+      'Think about the moment before someone would buy. What are they feeling? Write directly to that feeling',
+      'Specific always beats broad — the narrower your message, the more the right person feels seen',
+    ],
+  },
+};
+
+var state = { screen: 'start', current: 0, selected: null, answers: [] };
+
+function resetState() { state.screen = 'start'; state.current = 0; state.selected = null; state.answers = []; }
+function getResultKey() {
+  var c = { I: 0, T: 0, F: 0, U: 0 };
+  state.answers.forEach(function(t) { c[t]++; });
+  return Object.keys(c).reduce(function(a, b) { return c[a] >= c[b] ? a : b; });
+}
+
+function render() {
+  var app = document.getElementById('app');
+  if      (state.screen === 'start')  app.innerHTML = renderStart();
+  else if (state.screen === 'quiz')   app.innerHTML = renderQuiz();
+  else if (state.screen === 'result') app.innerHTML = renderResult();
+  app.className = 'fade-in';
+  attachListeners();
+}
+
+// ── START (landing page) ────────────────────────────────────────────────────────
+function renderStart() {
+  return '<div class="landing">'
+
+    // ── Hero
+    + '<div class="hero-wrap">'
+    + '<div class="pill"><span class="pill-dot"></span>For the Tech Confident Community</div>'
+    + '<h1 class="hero-title">You\'re doing<br>everything right.<br>So why no <em>sales?</em></h1>'
+    + '<p class="hero-body">You\'ve invested. You\'re showing up. You\'re trying harder than most. This free quiz cuts through the noise and tells you exactly what\'s in the way — plus the super power you already have to move past it.</p>'
+    + '<div class="hero-cta-row">'
+    + '<button class="btn-primary" id="btn-start">Find my sales blocker <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></button>'
+    + '</div>'
+    + '<p class="hero-trust">6 questions · free · no email required</p>'
+    + '</div>'
+
+    // ── Resonance strips
+    + '<div class="resonance-section">'
+    + '<div class="resonance-inner">'
+    + '<p class="resonance-label">Does any of this sound familiar?</p>'
+    + '<div class="resonance-grid">'
+    + resonanceStrip('📣', 'You post every day but nobody buys', 'You\'re consistent — but you\'re blending in with everyone else.')
+    + resonanceStrip('⚙️', 'Your tech feels like it\'s fighting you', 'Links, funnels, automations — something\'s always broken.')
+    + resonanceStrip('😶', 'You know what to do but you don\'t do it', 'You draft the post, then delete it. Every time.')
+    + resonanceStrip('🎯', 'You\'re not sure who you\'re even talking to', 'Your message is broad because you\'re afraid to narrow it.')
+    + '</div>'
+    + '</div>'
+    + '</div>'
+
+    // ── Result type teasers
+    + '<div class="teasers-section">'
+    + '<p class="teasers-label">One of these is you.</p>'
+    + '<p class="teasers-sub">The quiz reveals which — and what to do about it.</p>'
+    + '<div class="teasers-grid">'
+    + teaserChip('#FDF1EE', '#C4614A', 'rgba(196,97,74,.15)', 'The Invisible Poster', 'Shows up daily but blends in')
+    + teaserChip('#EEF3F9', '#5B7FA6', 'rgba(91,127,166,.15)', 'The Tech-Tangled Creator', 'Great content, broken system')
+    + teaserChip('#F4F0F9', '#7B5DAB', 'rgba(123,93,171,.15)', 'The Frozen Starter', 'Knows what to do, fear says no')
+    + teaserChip('#EEF7F3', '#5A9B7A', 'rgba(90,155,122,.15)', 'The Unclear Communicator', 'Posting to everyone, reaching no one')
+    + '</div>'
+    + '</div>'
+
+    // ── How it works
+    + '<div class="how-section" id="how">'
+    + '<h2 class="how-title">How it works</h2>'
+    + howRow('1', 'Answer 6 honest questions', 'No fluff — each question is written around what\'s actually happening for women in online business right now.')
+    + howRow('2', 'We identify your real blocker', 'Not a generic result. The quiz maps your answers to one of four specific patterns that hold people back.')
+    + howRow('3', 'You get your super power + three next moves', 'Every blocker has a flip side. You\'ll leave with clarity and a clear starting point.')
+    + howRow('4', 'Optional: get 1-1 support from Larushca', 'If you want to go deeper, Larushca offers free calls inside the community to help you work through it.')
+    + '<div style="margin-top:36px;">'
+    + '<button class="btn-primary" id="btn-start2">Take the free quiz <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></button>'
+    + '</div>'
+    + '</div>'
+
+    + '</div>';
+}
+
+function resonanceStrip(icon, text, sub) {
+  return '<div class="resonance-strip">'
+    + '<span class="resonance-icon">' + icon + '</span>'
+    + '<div><p class="resonance-text">' + text + '</p><p class="resonance-sub">' + sub + '</p></div>'
+    + '</div>';
+}
+function teaserChip(bg, color, borderColor, name, sub) {
+  return '<div class="teaser-chip" style="background:' + bg + ';border:1.5px solid ' + borderColor + ';">'
+    + '<span style="color:' + color + ';font-size:14px;font-weight:600;">' + name + '</span>'
+    + '<p class="teaser-sub" style="color:' + color + ';">' + sub + '</p>'
+    + '</div>';
+}
+function howRow(num, title, text) {
+  return '<div class="how-row">'
+    + '<span class="how-num">' + num + '</span>'
+    + '<div class="how-text"><strong>' + title + '</strong><span>' + text + '</span></div>'
+    + '</div>';
+}
+
+// ── QUIZ ────────────────────────────────────────────────────────────────────────
+function renderQuiz() {
+  var q   = QUESTIONS[state.current];
+  var pct = (state.current / QUESTIONS.length * 100).toFixed(0);
+
+  var answers = q.answers.map(function(a, i) {
+    var sel = state.selected === i ? ' selected' : '';
+    return '<button class="answer-card' + sel + '" data-idx="' + i + '">'
+      + '<span class="radio"><span class="radio-dot"></span></span>' + a.text + '</button>';
+  }).join('');
+
+  return '<div class="quiz-wrap"><div class="quiz-inner">'
+    + '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>'
+    + '<span class="q-chip">Question ' + (state.current + 1) + ' of ' + QUESTIONS.length + '</span>'
+    + '<h2 style="font-family:\'Playfair Display\',serif;font-size:clamp(18px,4vw,23px);font-weight:600;line-height:1.45;margin-bottom:26px;color:#1A1007;">' + q.q + '</h2>'
+    + answers
+    + '<div style="margin-top:22px;">'
+    + '<button class="btn-orange" id="btn-next"' + (state.selected === null ? ' disabled' : '') + '>'
+    + (state.current < QUESTIONS.length - 1 ? 'Next' : 'Show Me My Result') + '</button>'
+    + '</div>'
+    + '</div></div>';
+}
+
+// ── RESULT ──────────────────────────────────────────────────────────────────────
+function renderResult() {
+  var key = getResultKey();
+  var r   = RESULTS[key];
+
+  var tips = r.tips.map(function(t) {
+    return '<div class="tip-row"><span class="tip-dot"></span><span>' + t + '</span></div>';
+  }).join('');
+
+  return '<div class="result-wrap"><div class="result-inner">'
+    + '<div class="result-badge" style="background:' + r.bg + ';border:1.5px solid ' + r.border + ';color:' + r.color + ';">'
+    + '<svg width="10" height="10" viewBox="0 0 24 24" fill="' + r.color + '"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+    + 'Your Sales Blocker &amp; Super Power</div>'
+
+    + '<h2 style="font-family:\'Playfair Display\',serif;font-size:clamp(28px,6.5vw,42px);font-weight:700;line-height:1.1;margin-bottom:12px;color:#1A1007;">' + r.type + '</h2>'
+    + '<p style="font-size:14px;font-weight:500;color:' + r.color + ';margin-bottom:24px;line-height:1.6;font-style:italic;">' + r.power + '</p>'
+
+    + '<div class="block-box" style="background:' + r.bg + ';border:1.5px solid ' + r.border + ';">'
+    + '<p class="block-label" style="color:' + r.color + ';">What\'s actually blocking you</p>'
+    + '<p class="block-text">' + r.blocker + '</p>'
+    + '</div>'
+
+    + '<div class="block-box" style="background:#F3F0EC;border:1px solid #E8E2DC;">'
+    + '<p class="block-label" style="color:#9C8E86;">What needs to change</p>'
+    + '<p class="block-text">' + r.fix + '</p>'
+    + '</div>'
+
+    + '<div class="divider"></div>'
+    + '<p style="font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#B09A90;margin-bottom:16px;">Your next three moves</p>'
+    + tips
+
+    + '<div class="divider"></div>'
+
+    + '<div class="larushca-box">'
+    + '<p style="font-family:\'Playfair Display\',serif;font-size:18px;font-weight:600;color:#1A1007;margin-bottom:8px;">Want personalised support?</p>'
+    + '<p style="font-size:14px;color:#6B5047;line-height:1.78;margin-bottom:18px;">Larushca Fourie, the Tech Confident Community leader, offers free 1-1 calls to help members work through exactly this. If your result resonated, it\'s worth a conversation.</p>'
+    + '<a class="btn-orange" href="' + LARUSHCA_URL + '" target="_blank" rel="noopener" style="text-decoration:none;">Book a Free Call with Larushca</a>'
+    + '</div>'
+
+    + '<div style="margin-top:12px;">'
+    + '<button class="btn-orange" id="btn-share" style="background:#4D2E8C;box-shadow:none;">Share This Quiz</button>'
+    + '</div>'
+    + '<div style="text-align:center;margin-top:10px;">'
+    + '<button class="btn-ghost" id="btn-reset">Start Over</button>'
+    + '</div>'
+
+    + '<div class="author-box" style="text-align:center;">'
+    + 'Built by <a href="https://fitbodiesbymk-pixel.github.io/builtbymk/" target="_blank" rel="noopener" style="color:#F5782A;font-weight:600;text-decoration:none;">BuiltByMK</a>'
+    + '</div>'
+    + '</div></div>';
+}
+
+// ── LISTENERS ────────────────────────────────────────────────────────────────────
+function attachListeners() {
+  function goQuiz() { state.screen = 'quiz'; render(); window.scrollTo(0,0); }
+  var s = document.getElementById('btn-start');
+  if (s) s.addEventListener('click', goQuiz);
+  var s2 = document.getElementById('btn-start2');
+  if (s2) s2.addEventListener('click', goQuiz);
+
+  document.querySelectorAll('.answer-card').forEach(function(el) {
+    el.addEventListener('click', function() {
+      state.selected = parseInt(el.dataset.idx);
+      document.querySelectorAll('.answer-card').forEach(function(c) { c.classList.remove('selected'); });
+      el.classList.add('selected');
+      var n = document.getElementById('btn-next');
+      if (n) n.disabled = false;
+    });
+  });
+
+  var n = document.getElementById('btn-next');
+  if (n) n.addEventListener('click', function() {
+    if (state.selected === null) return;
+    state.answers.push(QUESTIONS[state.current].answers[state.selected].type);
+    if (state.current < QUESTIONS.length - 1) {
+      state.current++; state.selected = null; state.screen = 'quiz';
+    } else {
+      state.screen = 'result';
+    }
+    render();
+    window.scrollTo(0, 0);
+  });
+
+  var sh = document.getElementById('btn-share');
+  if (sh) sh.addEventListener('click', function() {
+    var key  = getResultKey();
+    var url  = window.location.href;
+    var text = 'Just did this free quiz and got "' + RESULTS[key].type + '" — it\'s very accurate. Take it: ' + url;
+    if (navigator.share) {
+      navigator.share({ title: 'Why Aren\'t You Making Sales Yet?', text: text, url: url });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function() {
+        sh.textContent = 'Link Copied!';
+        setTimeout(function() { sh.textContent = 'Share This Quiz'; }, 2500);
+      });
+    }
+  });
+
+  var r = document.getElementById('btn-reset');
+  if (r) r.addEventListener('click', function() { resetState(); render(); window.scrollTo(0, 0); });
+}
+
+render();
+</script>
+</body>
+</html>
