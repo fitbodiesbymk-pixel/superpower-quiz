@@ -209,6 +209,7 @@
     <button class="tab-btn" onclick="showCat('engage')">💬 Replies & DMs <span class="tab-count">(10)</span></button>
     <button class="tab-btn" onclick="showCat('email')">📧 Email <span class="tab-count">(11)</span></button>
     <button class="tab-btn" onclick="showCat('video')">🎬 Video & Reels <span class="tab-count">(11)</span></button>
+    <button class="tab-btn" onclick="showCat('visual')">🎨 Visual Content <span class="tab-count">(9)</span></button>
   </div>
 </div>
 
@@ -258,6 +259,15 @@
       <p class="cat-desc">Never be stuck in a DM or comment thread again. These keep conversations warm, human, and moving forward.</p>
     </div>
     <div class="prompts-grid" id="grid-engage"></div>
+  </div>
+
+  <!-- VISUAL CONTENT -->
+  <div class="category-section" id="cat-visual">
+    <div class="cat-header">
+      <h2 class="cat-title">🎨 Visual Content</h2>
+      <p class="cat-desc">Prompts that help you plan, brief, and create images — from Canva graphics to brand photos to your next 9-post grid.</p>
+    </div>
+    <div class="prompts-grid" id="grid-visual"></div>
   </div>
 
   <!-- VIDEO & REELS -->
@@ -619,6 +629,45 @@ var PROMPTS = {
     {
       title: "The Honest 'Here's What I'm Working On' Email",
       text: `Write a behind-the-scenes email about [something I'm currently building, learning, or figuring out in my business]. Be honest about what's hard, what's exciting, and what I'm not sure about yet. Don't wrap it up too neatly. This is relationship-building, not content marketing. End with a question. Audience: [describe them].`
+    },
+  ],
+
+  visual: [
+    {
+      title: "Canva Graphic Brief",
+      text: `Write a clear brief for a Canva graphic I need to create. The graphic is for [platform: Instagram post / story / Pinterest / email header]. The message it needs to communicate: [main message or quote]. My brand colours: [list them]. Fonts I use: [list them]. Mood/feel: [e.g. warm and editorial / bold and minimal / soft and encouraging]. Tell me what to put in the headline, subtext, and any supporting elements.`
+    },
+    {
+      title: "Brand Photoshoot Ideas",
+      text: `I need ideas for a brand photoshoot. My business: [describe what you do]. My audience: [describe them]. The feeling I want my photos to convey: [e.g. approachable expert / warm and real / polished but personal]. Give me 8 specific shot ideas — include location/setting, what I'm doing, any props, and the emotion it should communicate. Mix candid and posed.`
+    },
+    {
+      title: "Infographic Layout Planner",
+      text: `I want to turn [topic or piece of content] into an infographic for [platform]. The key information to include: [list your points]. Give me a layout plan: suggested title, section headings, the order information should flow, and any visual elements (icons, dividers, callout boxes) that would make it easier to read. Keep it simple enough to build in Canva.`
+    },
+    {
+      title: "Instagram Story Slide Sequence",
+      text: `Plan a 5–7 slide Instagram Story sequence about [topic or offer]. Each slide should have: a purpose (hook / build / reveal / CTA), the main text to display (short — stories are fast), and a note on what visual or background would work. The topic: [describe it]. Goal of the sequence: [e.g. drive link clicks / build connection / announce something / teach one idea].`
+    },
+    {
+      title: "9-Grid Content Plan",
+      text: `Plan 9 Instagram feed posts that work together as a cohesive grid. My content pillars are: [list 2–3 themes]. My audience: [describe them]. For each post give me: post number, content theme, visual style or colour suggestion, caption angle (e.g. story, tip, question, behind the scenes). Make the 9 posts feel intentional together, not random.`
+    },
+    {
+      title: "Quote Graphic Text Generator",
+      text: `I want to turn ideas from [a piece of content / my own words / a client result] into 5 shareable quote graphics. My brand voice is: [e.g. warm and direct / bold and no-nonsense / encouraging and practical]. Each quote should be: under 20 words, standalone (makes sense without context), and relevant to [your niche/audience]. Format each one ready to drop into Canva.`
+    },
+    {
+      title: "Carousel Post Outline",
+      text: `Write a carousel post outline for Instagram or LinkedIn about [topic]. Slide 1: a hook that earns the swipe. Slides 2–6: one point per slide, short headline + 1–2 lines of supporting text. Last slide: a call to action or takeaway. My audience: [describe them]. Keep each slide scannable — someone should get value from just reading the headlines.`
+    },
+    {
+      title: "AI Image Generator Prompt",
+      text: `Write a prompt I can paste into an AI image generator (like Midjourney, DALL·E, or Adobe Firefly) to create a visual for [describe what you need: a blog header / social post background / product mockup / brand illustration]. Style I'm going for: [e.g. editorial photography / warm flat lay / minimal illustration / lifestyle]. Colours: [your brand colours]. Include any specific elements: [list them].`
+    },
+    {
+      title: "Pinterest Pin Description",
+      text: `Write a Pinterest pin description for an image about [topic]. The pin links to [blog post / product / freebie / landing page]. My target audience on Pinterest: [describe them]. Include the main keyword naturally, describe what they'll find when they click, and end with a soft call to action. Under 200 characters. Make it feel helpful, not salesy.`
     },
   ],
 
