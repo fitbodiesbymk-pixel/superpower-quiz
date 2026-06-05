@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Done-For-You AI Prompt Pack | BuiltByMK</title>
+  <meta name="description" content="60+ copy-and-paste AI prompts for women growing online businesses. Content, sales copy, audience clarity, and more."/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FAF8F5; color: #1A1108;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Gradient background — no pattern */
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(217,79,61,.18) 0%, transparent 52%),
+        radial-gradient(ellipse at 100% 0%, rgba(245,183,49,.2) 0%, transparent 52%);
+      pointer-events: none;
+    }
+    body::after { display: none; }
+
+    /* ── Header ── */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 60px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250,248,245,.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,.07);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700;
+      color: #1A1108; text-decoration: none; letter-spacing: -.02em;
+    }
+    .logo span { color: #D94F3D; }
+    .header-label {
+      font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .1em; color: #999;
+    }
+
+    /* ── Hero ── */
+    .hero { padding-top: 60px; }
+    .hero-inner { max-width: 780px; margin: 0 auto; padding: 64px 32px 52px; text-align: center; }
+
+    .pills-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      border-radius: 99px; padding: 7px 16px;
+      font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .pill-pink { background: #D94F3D; color: #fff; }
+    .pill-dark { background: #1A1108; color: #fff; }
+    .pill-outline { background: transparent; color: #1A1108; border: 2px solid #1A1108; }
+    .pill-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(40px, 7vw, 72px); font-weight: 700;
+      line-height: 1.05; color: #1A1108; margin-bottom: 20px;
+      letter-spacing: -.03em;
+    }
+    .hero-title .pink { color: #D94F3D; }
+    .hero-title .highlight {
+      background: #F5B731; border-radius: 10px; padding: 2px 14px;
+      display: inline-block; color: #1A1108;
+    }
+
+    .hero-sub { font-size: 18px; color: #666; line-height: 1.75; margin-bottom: 32px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    .how-to-use {
+      background: rgba(217,79,61,.06); border: 2px solid rgba(217,79,61,.15);
+      border-radius: 16px; padding: 20px 24px; display: flex; gap: 14px;
+      align-items: flex-start; max-width: 540px; margin: 0 auto; text-align: left;
+    }
+    .how-icon { font-size: 22px; flex-shrink: 0; }
+    .how-text { font-size: 15px; color: #555; line-height: 1.7; }
+    .how-text strong { display: block; font-size: 16px; color: #1A1108; margin-bottom: 4px; font-weight: 700; font-family: 'Syne', sans-serif; }
+
+    /* ── Category tabs ── */
+    .tabs-wrap {
+      position: sticky; top: 60px; z-index: 100;
+      background: rgba(250,248,245,.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .tabs-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 32px; max-width: 900px; margin: 0 auto; justify-content: center; }
+    .tab-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 99px; border: 2px solid #E0DDD8;
+      background: transparent; cursor: pointer; font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 600; color: #777;
+      transition: all .15s; white-space: nowrap;
+    }
+    .tab-btn:hover { border-color: #D94F3D; color: #D94F3D; background: rgba(217,79,61,.04); }
+    .tab-btn.active { background: #D94F3D; border-color: #D94F3D; color: #fff; }
+    .tab-count { font-size: 11px; opacity: .75; }
+
+    /* ── Content ── */
+    .content-wrap { max-width: 900px; margin: 0 auto; padding: 40px 32px 80px; }
+
+    .category-section { display: none; }
+    .category-section.active { display: block; }
+
+    .cat-header { margin-bottom: 28px; }
+    .cat-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: #1A1108; margin-bottom: 8px; letter-spacing: -.02em; }
+    .cat-desc { font-size: 16px; color: #777; line-height: 1.65; }
+
+    /* ── Prompt cards ── */
+    .prompts-grid { display: flex; flex-direction: column; gap: 14px; }
+
+    .prompt-card {
+      background: #fff; border: 2px solid #EDEAE5;
+      border-radius: 16px; padding: 24px 24px 18px;
+      border-left: 5px solid #D94F3D;
+      transition: border-color .15s, box-shadow .15s, transform .12s;
+    }
+    .prompt-card:hover { border-color: #D94F3D; box-shadow: 0 6px 28px rgba(217,79,61,.1); transform: translateY(-1px); }
+
+    .prompt-title {
+      font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: #D94F3D; margin-bottom: 14px;
+    }
+    .prompt-text {
+      font-size: 15px; line-height: 1.82; color: #2A2018;
+      background: #FAF8F5; border-radius: 10px; padding: 16px 18px;
+      margin-bottom: 16px; white-space: pre-wrap;
+      border: 1.5px solid #EDEAE5;
+    }
+    .prompt-text .fill { color: #D94F3D; font-weight: 700; }
+
+    .card-footer { display: flex; align-items: center; justify-content: flex-end; }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #1A1108; color: #fff;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+      padding: 9px 20px; border-radius: 99px; border: none; cursor: pointer;
+      transition: background .15s, transform .1s; letter-spacing: .01em;
+    }
+    .copy-btn:hover { background: #D94F3D; transform: translateY(-1px); }
+    .copy-btn.copied { background: #F5B731; color: #1A1108; }
+    .copy-icon { font-size: 14px; }
+
+    /* ── Footer ── */
+    .footer { border-top: 2px solid #EDEAE5; padding: 32px; text-align: center; }
+    .footer p { font-size: 14px; color: #999; font-family: 'Syne', sans-serif; }
+    .footer a { color: #D94F3D; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero-inner { padding: 48px 20px 40px; }
+      .tabs-inner { padding: 10px 16px; }
+      .content-wrap { padding: 28px 16px 60px; }
+      .prompt-text { font-size: 14px; }
+      .pills-row { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">Built<span>By</span>MK</a>
+  <span class="header-label">AI Prompt Pack</span>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pills-row">
+      <span class="pill-tag pill-pink"><span class="pill-dot"></span>Done-For-You</span>
+      <span class="pill-tag pill-dark">60+ Prompts</span>
+      <span class="pill-tag pill-outline">ChatGPT · Claude</span>
+    </div>
+    <h1 class="hero-title">
+      You know what to say.<br>
+      <span class="pink">You just need the words.</span>
+    </h1>
+    <p class="hero-sub">60+ AI prompts written specifically for women building online businesses — copy, fill in the blanks, and let the words flow.</p>
+
+    <!-- The Real Issue strip -->
+    <div style="margin: 32px auto 0; max-width: 580px; background: #fff; border: 2px solid #EDEAE5; border-radius: 16px; padding: 28px 32px; text-align: left;">
+      <div style="display:inline-flex;align-items:center;padding:5px 14px;background:#F5B731;border:2px solid #1A1108;border-radius:99px;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;">THE REAL ISSUE</div>
+      <p style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#1A1108;line-height:1.35;margin-bottom:10px;letter-spacing:-.01em;">It's not that you don't know your business. It's that you freeze when it's time to write about it.</p>
+      <p style="font-size:15px;color:#666;line-height:1.7;">These prompts remove the blank page. Every one targets a specific moment — when you're stuck, when you need to sell, when you don't know how to start. Just fill in what's yours.</p>
+    </div>
+
+    <div class="how-to-use" style="margin-top:16px;">
+      <span class="how-icon">💡</span>
+      <div class="how-text">
+        <strong>How to use</strong>
+        Copy a prompt → paste into ChatGPT or Claude → fill in the <span style="color:#D94F3D;font-weight:700;">[pink parts]</span> with your details → hit enter.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showCat('content')">✍️ What to Post <span class="tab-count">(12)</span></button>
+    <button class="tab-btn" onclick="showCat('sales')">💰 Sales Copy <span class="tab-count">(12)</span></button>
+    <button class="tab-btn" onclick="showCat('unstuck')">🔓 Unstick Me <span class="tab-count">(11)</span></button>
+    <button class="tab-btn" onclick="showCat('audience')">🎯 Know Your Audience <span class="tab-count">(11)</span></button>
+    <button class="tab-btn" onclick="showCat('engage')">💬 Replies & DMs <span class="tab-count">(10)</span></button>
+    <button class="tab-btn" onclick="showCat('email')">📧 Email <span class="tab-count">(11)</span></button>
+    <button class="tab-btn" onclick="showCat('video')">🎬 Video & Reels <span class="tab-count">(11)</span></button>
+  </div>
+</div>
+
+<!-- Prompts -->
+<div class="content-wrap">
+
+  <!-- WHAT TO POST -->
+  <div class="category-section active" id="cat-content">
+    <div class="cat-header">
+      <h2 class="cat-title">✍️ What to Post</h2>
+      <p class="cat-desc">Use these when you sit down to post and your mind goes blank. Fill in the brackets, then let the AI do the heavy lifting.</p>
+    </div>
+    <div class="prompts-grid" id="grid-content"></div>
+  </div>
+
+  <!-- SALES COPY -->
+  <div class="category-section" id="cat-sales">
+    <div class="cat-header">
+      <h2 class="cat-title">💰 Sales Copy</h2>
+      <p class="cat-desc">Write your offer, announce your product, and talk about your prices — without sounding pushy or apologetic.</p>
+    </div>
+    <div class="prompts-grid" id="grid-sales"></div>
+  </div>
+
+  <!-- UNSTICK ME -->
+  <div class="category-section" id="cat-unstuck">
+    <div class="cat-header">
+      <h2 class="cat-title">🔓 Unstick Me</h2>
+      <p class="cat-desc">For the days when fear, comparison, or overthinking gets in the way. These prompts help you break through and move.</p>
+    </div>
+    <div class="prompts-grid" id="grid-unstuck"></div>
+  </div>
+
+  <!-- KNOW YOUR AUDIENCE -->
+  <div class="category-section" id="cat-audience">
+    <div class="cat-header">
+      <h2 class="cat-title">🎯 Know Your Audience</h2>
+      <p class="cat-desc">Get crystal clear on who you're talking to, what they really want, and how to make them feel like you wrote your content just for them.</p>
+    </div>
+    <div class="prompts-grid" id="grid-audience"></div>
+  </div>
+
+  <!-- REPLIES & DMs -->
+  <div class="category-section" id="cat-engage">
+    <div class="cat-header">
+      <h2 class="cat-title">💬 Replies & DMs</h2>
+      <p class="cat-desc">Never be stuck in a DM or comment thread again. These keep conversations warm, human, and moving forward.</p>
+    </div>
+    <div class="prompts-grid" id="grid-engage"></div>
+  </div>
+
+  <!-- VIDEO & REELS -->
+  <div class="category-section" id="cat-video">
+    <div class="cat-header">
+      <h2 class="cat-title">🎬 Video & Reels</h2>
+      <p class="cat-desc">Ideas, scripts, and hooks for Reels, TikToks, and talking-head videos — so you always know what to say when the camera is on.</p>
+    </div>
+    <div class="prompts-grid" id="grid-video"></div>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="category-section" id="cat-email">
+    <div class="cat-header">
+      <h2 class="cat-title">📧 Email</h2>
+      <p class="cat-desc">From your very first welcome email to re-engaging a cold list — prompts that make your inbox feel like a conversation, not a broadcast.</p>
+    </div>
+    <div class="prompts-grid" id="grid-email"></div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>Built by <a href="https://fitbodiesbymk-pixel.github.io/builtbymk/">BuiltByMK</a> &nbsp;·&nbsp; For women growing their online business, one day at a time.</p>
+</footer>
+
+<script>
+// ── Prompt data ─────────────────────────────────────────────────────────────
+
+var PROMPTS = {
+
+  content: [
+    {
+      title: "Stop-The-Scroll Caption",
+      text: `Write me 5 Instagram caption ideas for a [describe your business type] targeting [describe your ideal client — e.g. women over 50 building an online coaching business]. Keep the tone warm, honest and real — not salesy. Each caption should open with a line that makes a busy woman stop scrolling because it sounds exactly like her life.`
+    },
+    {
+      title: "Value Post (Without Giving Everything Away)",
+      text: `I help [your target audience] to [outcome you deliver]. Write me 3 value-based post ideas that teach something genuinely useful without giving away the full solution. Make them conversational, like you're sharing advice over coffee — not giving a lecture.`
+    },
+    {
+      title: "Personal Story Post",
+      text: `Write a personal story post about [a moment you almost gave up / a hard lesson you learned / a small win you recently had]. Open with the moment itself, not the lesson. End with a question that invites your reader to share their own experience. Keep it real — no motivational-poster language.`
+    },
+    {
+      title: "Talk to One Person",
+      text: `I want to post about [topic]. Write it as if I'm speaking to one specific woman, not a crowd. Use "you" throughout. Keep sentences short and natural. No corporate language, no hashtag-style enthusiasm. The tone should feel like a thoughtful message from a friend who gets it.`
+    },
+    {
+      title: "Reel Hook Ideas",
+      text: `Give me 5 Reel or TikTok hook ideas (first line only) about [topic] for a [describe your business]. Each hook should make someone stop and think "wait, that's me." Nothing generic — make each one feel specific to [your ideal client — e.g. a woman in her 50s who keeps starting but not finishing].`
+    },
+    {
+      title: "Mindset Shift Post",
+      text: `Write a "before and after" post structure based on a mindset shift or realisation that changed something in my business. Not about a product — about a moment of clarity. The "before" should feel painfully familiar to my audience. My business is [describe it] and my audience is [describe them].`
+    },
+    {
+      title: "Emergency Post (When You Have Nothing)",
+      text: `I need to post something today but I have no idea what to say. I work in [industry/niche], my audience is [describe them], and lately I've been thinking about [anything honest — even if it's feeling stuck]. Take this and turn it into a genuine, relatable caption under 150 words.`
+    },
+    {
+      title: "Talk About Your Offer Without Selling",
+      text: `Write 3 different ways to mention [your product or service] in a social post without it feeling like a sales pitch. Make it feel like sharing what's working, not pushing something. My offer is [describe it in one sentence].`
+    },
+    {
+      title: "Make Them Feel Seen",
+      text: `Write a caption that normalises [a common struggle your audience has — e.g. posting every day and hearing nothing back]. Don't offer the solution yet. Just make the reader feel understood and less alone. End with: "Is this just me?" or something that invites honest replies.`
+    },
+    {
+      title: "Educational Post (Simple Language)",
+      text: `Create a short educational post about [topic in your niche]. Write it for someone who is smart but new to this topic. No jargon. Use short paragraphs or numbered points. End with one clear takeaway they can act on today.`
+    },
+    {
+      title: "Opinion Post",
+      text: `I have an opinion about [something in your industry/niche]: [state your actual opinion]. Write a post that shares this view directly, without hedging or softening it into mush. Acknowledge it's my take, invite disagreement, and keep it under 200 words.`
+    },
+    {
+      title: "Behind-The-Scenes Post",
+      text: `Write a behind-the-scenes post about [something you're working on / your process / your routine]. My audience is [describe them]. Make it feel like a peek inside, not a polished presentation. Include one honest moment — something that didn't go perfectly.`
+    },
+  ],
+
+  sales: [
+    {
+      title: "Feelings-First Sales Post",
+      text: `I sell [product/service] to [audience]. Write me a short sales post (under 150 words) that focuses entirely on how my client FEELS after working with me — not the features of what I offer. Start with where they are now. End with where they could be. No bullet points, no urgency tricks.`
+    },
+    {
+      title: "One-Paragraph Offer Description",
+      text: `Write a one-paragraph offer description for [product/service]. It must answer three things: who it's for, what it does, and why now is the right time. Write it like I'm explaining it to a friend over coffee — warm, clear, no business-speak. Under 100 words.`
+    },
+    {
+      title: "Instagram/Facebook Bio",
+      text: `Write a social media bio for me. I am [your name], I help [specific person — e.g. women over 50] who [specific struggle] to [specific outcome]. Turn this into a 150-character bio that sounds like a real human wrote it, not a marketing team.`
+    },
+    {
+      title: "Warm DM After Engagement",
+      text: `Write a DM I can send to someone who [watched my story / commented on my post / reacted to something I shared]. It should feel personal and warm — not like a mass message. I offer [what you offer]. Don't pitch anything yet — just start a real conversation.`
+    },
+    {
+      title: "Launch Email (Under 200 Words)",
+      text: `Write a short email announcing [new product / offer / event] to my list. Keep it under 200 words. Conversational tone. One clear call to action. No "I'm so excited to share" openers. Start with the most important thing. My audience is [describe them].`
+    },
+    {
+      title: "Announce Your Price Without Apology",
+      text: `I'm launching [offer] at [price]. Write 3 different ways to mention this price in a post or caption — each one confident and natural, without being defensive, apologetic, or over-justifying the cost.`
+    },
+    {
+      title: "'This Is For You If…' List",
+      text: `Write a "this is for you if…" list for [your offer]. Be specific — not "anyone who wants to grow" but the real, exact situation of the person this was built for. Aim for 5–7 points. Make her read it and think "she's describing me."`
+    },
+    {
+      title: "Handle the Main Objection",
+      text: `My offer is [describe it]. The most common reason people don't buy is [objection — e.g. "I don't have time" / "I've tried things before and they didn't work"]. Write a social post that addresses this honestly — not defensively, not with hype. Just a real response to a real concern.`
+    },
+    {
+      title: "3-Post Soft Launch Sequence",
+      text: `Write a simple 3-post sequence I can share on 3 separate days to build towards a soft offer for [product/service]. Post 1 should lead with a relatable problem. Post 2 should share a story or insight. Post 3 should mention the offer naturally. Keep each post under 120 words.`
+    },
+    {
+      title: "Testimonial Into a Post",
+      text: `A client said this about working with me: "[paste their words here]". Turn this into a social post that leads with their result, includes a short quote, and ends with a soft invitation for others in the same situation to reach out. Don't make it feel like a brag.`
+    },
+    {
+      title: "Re-Announce an Existing Offer",
+      text: `I've had [product/service] available for a while but haven't posted about it recently. Write a fresh way to re-introduce it — as if I'm sharing it for the first time, but without pretending it's new. Audience: [describe them]. Offer: [describe it].`
+    },
+    {
+      title: "Overcome 'I'll Think About It'",
+      text: `Someone said "I'll think about it" when I mentioned my offer [describe it]. Write a gentle follow-up message — either a DM or an email — that re-opens the conversation without pressure. Acknowledge their hesitation, don't dismiss it, and give them one clear next step.`
+    },
+  ],
+
+  unstuck: [
+    {
+      title: "Comeback Post After a Gap",
+      text: `I haven't posted in [how long]. Help me write a comeback post that's honest about the gap without over-explaining or apologising. My niche is [niche]. Keep it short — no more than 3 sentences — and end by jumping straight back into value.`
+    },
+    {
+      title: "Is This Fear or Is This Bad?",
+      text: `I wrote this post but I'm scared to share it: [paste your post]. Tell me honestly — is there a real reason not to post this, or is this fear in disguise? If it needs improving, rewrite it so I feel more confident hitting publish.`
+    },
+    {
+      title: "The Only-You Post",
+      text: `I feel like everything has already been said in my niche. Here's my background and experience: [describe your story, history, or unusual angle]. Based on this, give me 3 post ideas that only I could write — stories or perspectives no one else in my space has.`
+    },
+    {
+      title: "Lowest-Effort Post Possible",
+      text: `I'm overthinking my content. Give me the single simplest, most low-effort post I could write today about [topic] that would still be genuinely valuable to my audience. One idea only. No frills.`
+    },
+    {
+      title: "Make It Sound Like Me",
+      text: `I drafted this caption but it doesn't sound like me — it feels stiff and corporate: [paste your draft]. Rewrite it in a warmer, more conversational tone. Think: a knowledgeable friend talking, not a brand posting. Keep the same message, just change the voice.`
+    },
+    {
+      title: "5 Opening Lines (Pick One)",
+      text: `I want to write a post about [topic] but I don't know how to start. Give me 5 different opening lines I can choose from. Each should create curiosity or make my ideal reader (a [describe her]) immediately feel like this was written for her.`
+    },
+    {
+      title: "Post for a Small Audience",
+      text: `I feel like no one is listening. Write me a post that speaks directly to a small, loyal audience — not to the algorithm, not to 10,000 followers. Something honest and personal that the right person would want to save and share. My niche: [niche].`
+    },
+    {
+      title: "Comparison Spiral Post",
+      text: `I keep comparing myself to [someone in my space who seems further ahead]. Write a post that's honest about this feeling — not to get sympathy, but to connect with others who feel the same way. Don't wrap it up too neatly. Let it be real.`
+    },
+    {
+      title: "Stay Visible With Nothing to Sell",
+      text: `I have nothing to sell, nothing to launch, and nothing to announce right now. Give me 3 content ideas for [my niche] that keep me visible and build trust — without faking a promotion or filling space with pointless posts.`
+    },
+    {
+      title: "Turn Doubt Into Content",
+      text: `I've been doubting whether my offer is good enough / whether I'm the right person to sell this / whether anyone actually wants this. I don't want to fake confidence I don't have. Write a post that's honest about self-doubt in business — one my ideal client would deeply relate to.`
+    },
+    {
+      title: "Post Something Today, Right Now",
+      text: `I have 10 minutes and I need to post something. My business is [describe it]. My audience is [describe them]. The last thing I was working on was [anything]. Give me one post I can copy, lightly edit, and share in the next 10 minutes. Make it count.`
+    },
+  ],
+
+  audience: [
+    {
+      title: "Build a Real Client Portrait",
+      text: `Help me describe my ideal client as a real person, not a marketing persona. She is [age range], she [what she does], she struggles with [struggles], she wants [desires], she worries about [fears]. Bring her to life in 2–3 paragraphs — specific enough that I'd recognise her if she walked in.`
+    },
+    {
+      title: "Her 5 Biggest Fears",
+      text: `What are the 5 deepest fears my ideal client has about [the area your offer addresses]? Write them in her own words — the things she thinks but wouldn't say out loud in a group. Be specific. Avoid generic answers like "fear of failure."`
+    },
+    {
+      title: "3 Ways She Describes Her Problem",
+      text: `My ideal client has [describe her main problem]. Write 3 very different ways she might describe this same problem: (1) venting to a close friend, (2) typing into Google at 11pm, (3) posting in a Facebook group asking for advice. Keep each version in her natural voice.`
+    },
+    {
+      title: "Her Internal Monologue Before Buying",
+      text: `Write the internal monologue my ideal client has when she's looking at my offer [describe it] but talking herself out of buying. What does she say to herself? What's the real reason she hesitates? Be uncomfortably specific — this is for my eyes only.`
+    },
+    {
+      title: "A Day in Her Life",
+      text: `Describe a typical day for my ideal client in detail — from morning to night. She is [describe her broadly]. Include what she does, what she feels, what she worries about, what she hopes for, and when during her day she's most likely to think about [the problem your offer solves].`
+    },
+    {
+      title: "Niche Down (3 Options)",
+      text: `My current audience is [describe broadly]. I want to get more specific. Give me 3 more niche versions of who I could serve, and for each one: explain who it is, what the main benefit is, what the main risk is, and what kind of content would work best. Help me choose.`
+    },
+    {
+      title: "'Who This Is For' Paragraph",
+      text: `Write a "who this is for" paragraph for my offer [describe it] that's so specific my ideal client reads it and thinks "she wrote this about me." She is [describe her]. Include what she's tried before, how she's feeling right now, and what she really wants — not just what she says she wants.`
+    },
+    {
+      title: "What She's Actually Googling",
+      text: `Give me 8 real, specific things my ideal client is searching for online when she's trying to solve [the problem your offer addresses]. She is [describe her]. Include questions she'd be slightly embarrassed to type — the honest, 2am searches, not the polished ones.`
+    },
+    {
+      title: "Her Dream Outcome (In Her Words)",
+      text: `My ideal client wants [general outcome]. Write 5 different ways she might describe her dream outcome — in her own voice, using her own words. Not polished goals. Real, specific, slightly emotional things she actually imagines for herself.`
+    },
+    {
+      title: "Why She Hasn't Solved This Yet",
+      text: `My ideal client has been struggling with [problem] for [how long — e.g. over a year]. She's not lazy or unintelligent. So why hasn't she solved it? Write a thoughtful explanation of the real reasons she's still stuck — beyond "she just needs to take action."`
+    },
+    {
+      title: "Turn Audience Insight Into a Caption",
+      text: `Based on this truth about my ideal client: [share something you genuinely know about her — a fear, a habit, a frustration], write a caption that speaks directly to this insight. Don't give advice. Just reflect her reality back to her so she feels completely understood.`
+    },
+  ],
+
+  engage: [
+    {
+      title: "Reply to a Comment",
+      text: `Someone commented "[paste the comment]" on my post about [topic]. Write me 3 different reply options: one warm and appreciative, one that asks a genuine follow-up question, and one that naturally continues the conversation without pushing anything.`
+    },
+    {
+      title: "Reply to a DM (No Pitch Yet)",
+      text: `I received this DM: "[paste the message]". Write a warm, genuine reply that keeps the conversation going without immediately going into sales mode. I offer [what you offer], but the goal right now is just to build a real connection.`
+    },
+    {
+      title: "Handle a Price Objection Publicly",
+      text: `Someone commented "[your prices are too high / this seems expensive]" on one of my posts. Write a reply that's confident and warm — not defensive, not apologetic, and not dismissive. I offer [describe your offer] at [your price].`
+    },
+    {
+      title: "Re-Engage a Gone-Quiet Lead",
+      text: `Someone showed genuine interest in my offer [describe it] about [how long] ago but then went quiet. Write a short, low-pressure DM that re-opens the conversation naturally — not pushy, not desperate. Give me 2 different versions: one casual, one slightly more direct.`
+    },
+    {
+      title: "What Do You Do? (DM Answer)",
+      text: `Someone asked "what do you do?" in a DM. Write me a 2–3 sentence answer that's clear, interesting, and ends with a question that keeps the conversation going. I [describe what you do and who you help].`
+    },
+    {
+      title: "Conversation-Starter Post",
+      text: `Write 3 social post ideas specifically designed to generate comments and real conversation from [my audience — describe them]. Each one should feel like a genuine question or observation — not an "engagement bait" tactic. Topic area: [your niche].`
+    },
+    {
+      title: "Re-Engage Your Whole Audience",
+      text: `I've been quieter than usual on social media and I want to re-engage my audience without making it a big announcement. Write a post or story prompt that naturally invites people to respond — something genuine that fits my voice. My niche: [niche]. My audience: [describe them].`
+    },
+    {
+      title: "Turn Feedback Into a Testimonial",
+      text: `A client gave me this feedback: "[paste their words]". Help me turn this into a polished testimonial I can use on my page — keeping their voice and making it feel authentic, but cleaning up any roughness. Then write a short caption I can post it with.`
+    },
+    {
+      title: "Reply When You Don't Know the Answer",
+      text: `Someone asked me "[paste the question]" and I'm not sure of the answer — or I'm not ready to answer publicly. Write a reply that's honest and warm without making me look uninformed. I work in [niche].`
+    },
+    {
+      title: "Follow Up After a Sales Conversation",
+      text: `I had a conversation with someone about [your offer] and it ended without a clear yes or no. Write a follow-up message (DM or email) I can send [1–3 days] later. Keep it short — no more than 4 sentences. Warm, low-pressure, and focused on them rather than the sale.`
+    },
+  ],
+
+  video: [
+    {
+      title: "7-Day Reel Ideas",
+      text: `Give me 7 Reel or short video ideas for a [describe your business] targeting [describe your ideal client]. Each idea should be something I can film in under 2 minutes, speaking directly to camera. No dancing, no trending audio required — just ideas that work because they say something true and specific. Include the hook (first line) for each one.`
+    },
+    {
+      title: "Talking Head Script (60 Seconds)",
+      text: `Write a 60-second talking head video script about [topic]. Structure: open with a hook that stops the scroll, make one clear point, end with a call to action or a question. Written exactly how someone would speak — not how they'd write. Short sentences. Pauses built in. My audience: [describe them].`
+    },
+    {
+      title: "Reel Hook Bank",
+      text: `Write 15 different opening lines (hooks) I can use for Reels or TikToks about [your niche/topic]. Mix of styles: 5 that call out the person directly ("If you're a woman over 50 trying to…"), 5 that make a bold or surprising claim, 5 that open mid-story as if something just happened. Every one should create instant curiosity.`
+    },
+    {
+      title: "The 'What I Wish I Knew' Video",
+      text: `Write a script for a "what I wish I knew before [starting / launching / showing up online]" video. I want to share [number] honest lessons — not generic advice, but the things I actually learned the hard way. My experience: [briefly describe your background]. Keep it conversational, 90 seconds max when spoken aloud.`
+    },
+    {
+      title: "Instagram Carousel Ideas",
+      text: `Give me 5 Instagram carousel ideas for [your niche]. Each carousel should teach one specific thing across 5–7 slides. Include: the hook for slide 1, the main teaching point, and the CTA for the last slide. Make each idea feel like something someone would save and come back to — not just scroll past.`
+    },
+    {
+      title: "Turn a Post Into a Video Script",
+      text: `I wrote this caption: [paste your caption]. Turn it into a short video script I can speak to camera. Expand the key idea into something that works when heard, not just read. Add a strong opening hook and a clear close. Keep it under 75 seconds when spoken naturally.`
+    },
+    {
+      title: "Content Series (5 Parts)",
+      text: `Create a 5-part video content series about [topic] for [describe your audience]. Give each video a title, a one-sentence description of what it covers, and the hook for the opening. The series should build — each video should make the viewer want the next one. This is for [Instagram Reels / TikTok / YouTube Shorts].`
+    },
+    {
+      title: "Day-in-the-Life Video",
+      text: `Write a script outline for a "day in my life" video that naturally weaves in what I do and who I help — without it feeling like a promo. I want to show [a typical workday / a behind-the-scenes moment / what running my business actually looks like]. My business: [describe it]. Keep it real, not aspirational.`
+    },
+    {
+      title: "Opinion Video That Sparks Discussion",
+      text: `I want to share a strong opinion about [something in your niche or industry] on video. My view is: [state it clearly]. Write a script that opens with the opinion directly — no build-up. Back it up with one real reason. Acknowledge the other side briefly. End by asking viewers where they stand. Under 60 seconds. Designed to get comments.`
+    },
+    {
+      title: "Pinned Post / Profile Introduction Video",
+      text: `Write a script for a short profile introduction video — the one I'll pin to the top of my Instagram or TikTok. It should answer: who I am, who I help, what I help them do, and why they should follow me. No corporate language. Under 45 seconds when spoken. End with one specific reason to stick around.`
+    },
+    {
+      title: "Video Idea When You Have Nothing",
+      text: `I need to post a video today but I have no ideas. I work in [niche], my audience is [describe them], and the last thing I talked about was [topic]. Give me 3 video ideas I can film right now, at home, with no setup, no props, and no editing required — just me talking. Include the first line for each.`
+    },
+  ],
+
+  email: [
+    {
+      title: "Welcome Email",
+      text: `Write a welcome email for someone who just joined my list. I am [your name], I help [your audience] to [outcome]. The email should: (1) make them feel like they made the right choice, (2) tell them exactly what to expect from me, (3) end with one simple question that invites a reply. Warm, personal, under 200 words. No "I'm so excited you're here" openers.`
+    },
+    {
+      title: "Subject Line Generator",
+      text: `Write 10 email subject lines for an email about [topic/offer]. My audience is [describe them]. Give me a mix of: 2 curiosity-driven, 2 direct and benefit-led, 2 story-based, 2 that ask a question, and 2 that feel like a text from a friend. No clickbait. No ALL CAPS. No excessive punctuation.`
+    },
+    {
+      title: "Story-Led Sales Email",
+      text: `Write a sales email for [offer] using a story structure. Start with a real moment or situation my reader will recognise — something that happened before the solution existed. Move into what changed. End with a clear, low-pressure invitation to [buy / book / find out more]. Under 300 words. My audience: [describe them].`
+    },
+    {
+      title: "Weekly Value Email",
+      text: `Write a short weekly email for my list. I want to share one useful idea, tip, or observation about [topic in your niche]. Keep it under 250 words. Conversational — like a note from someone they trust, not a newsletter from a brand. End with one question or call to action. My audience: [describe them].`
+    },
+    {
+      title: "Re-Engagement Email (Cold List)",
+      text: `I haven't emailed my list in [how long]. Write a re-engagement email that's honest about the gap without making a big deal of it. Don't over-apologise. Jump straight back into something useful or interesting. End with a soft check-in question — something that makes it easy to reply. My niche: [niche].`
+    },
+    {
+      title: "3-Email Nurture Sequence",
+      text: `Write a 3-email nurture sequence for new subscribers who haven't bought yet. Email 1: build trust with a useful insight about [their main struggle]. Email 2: share a story or result that shows what's possible. Email 3: soft offer for [your product/service]. Each email under 200 words. My audience: [describe them]. My offer: [describe it].`
+    },
+    {
+      title: "The Personal Update Email",
+      text: `Write a personal update email — not a sales email, just a check-in. I want to share [something honest going on in my business or life] and connect it back to something relevant to my audience. Make it feel like a letter, not a broadcast. End with a question that genuinely invites replies. Audience: [describe them].`
+    },
+    {
+      title: "Free Value Drop",
+      text: `Write an email that delivers a genuinely useful freebie — [describe what you're sharing: a tip, a checklist, a framework, a resource]. Keep the intro short — get to the value fast. At the end, add one line that naturally mentions [your offer] without it feeling like a bait-and-switch. Audience: [describe them].`
+    },
+    {
+      title: "Offer Announcement Email",
+      text: `Write an email announcing [your offer] to my list for the first time. Lead with the problem it solves, not the product itself. Include: what it is, who it's for, what they'll walk away with, and how to get it. One clear CTA. No countdown timers, no false urgency. Under 250 words. Audience: [describe them].`
+    },
+    {
+      title: "Ask for Referrals (Without Being Weird About It)",
+      text: `Write an email asking my existing clients or subscribers to refer someone they know. Make it feel natural — not transactional, not desperate. Remind them of the value they've already gotten, describe exactly who would benefit from [your offer], and make the ask simple and specific. Under 200 words.`
+    },
+    {
+      title: "The Honest 'Here's What I'm Working On' Email",
+      text: `Write a behind-the-scenes email about [something I'm currently building, learning, or figuring out in my business]. Be honest about what's hard, what's exciting, and what I'm not sure about yet. Don't wrap it up too neatly. This is relationship-building, not content marketing. End with a question. Audience: [describe them].`
+    },
+  ],
+
+};
+
+// ── Render prompts ─────────────────────────────────────────────────────────
+
+function renderPrompts() {
+  Object.keys(PROMPTS).forEach(function(cat) {
+    var grid = document.getElementById('grid-' + cat);
+    if (!grid) return;
+    grid.innerHTML = PROMPTS[cat].map(function(p, i) {
+      var safeText = p.text.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      var highlightedText = safeText.replace(/\[([^\]]+)\]/g, '<span class="fill">[$1]</span>');
+      return '<div class="prompt-card">'
+        + '<p class="prompt-title">' + p.title + '</p>'
+        + '<div class="prompt-text">' + highlightedText + '</div>'
+        + '<div class="card-footer">'
+        + '<button class="copy-btn" onclick="copyPrompt(this, \'' + cat + '\', ' + i + ')">'
+        + '<span class="copy-icon">⎘</span> Copy Prompt</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+  });
+}
+
+function copyPrompt(btn, cat, idx) {
+  var text = PROMPTS[cat][idx].text;
+  navigator.clipboard.writeText(text).then(function() {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.innerHTML = '<span class="copy-icon">⎘</span> Copy Prompt';
+      btn.classList.remove('copied');
+    }, 2200);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.innerHTML = '<span class="copy-icon">⎘</span> Copy Prompt';
+      btn.classList.remove('copied');
+    }, 2200);
+  });
+}
+
+// ── Tab switching ──────────────────────────────────────────────────────────
+
+function showCat(cat) {
+  document.querySelectorAll('.category-section').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('cat-' + cat).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior: 'smooth' });
+}
+
+renderPrompts();
+</script>
+</body>
+</html>
