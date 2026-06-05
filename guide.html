@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your 30-Day Marketing Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:      #FAF7F2;
+  --white:      #FFFFFF;
+  --plum:       #3D2635;
+  --plum-light: #5C3F50;
+  --rose:       #9B6B7A;
+  --gold:       #C4956A;
+  --blush:      #F0E4DC;
+  --sage:       #7A9E8E;
+  --muted:      #8A7A80;
+  --border:     #E2D4CC;
+  --shadow:     rgba(61,38,53,.08);
+
+  --type-rose:    #B07080;
+  --type-blue:    #6B8DAE;
+  --type-purple:  #8F72B0;
+  --type-green:   #6B9E7A;
+  --type-color:   var(--type-rose);
+  --type-light:   #F5E8ED;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--plum);
+  font-family:'Lato',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  min-height:100vh;
+}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;line-height:1.3}
+
+/* ── Layout ──────────────────────────────────────────── */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+
+/* ── Top bar ─────────────────────────────────────────── */
+.topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+  position:sticky;top:0;z-index:100;
+}
+.topbar-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:780px;margin:0 auto;padding:0 20px;
+  gap:12px;flex-wrap:wrap;
+}
+.type-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--type-light);
+  color:var(--type-color);
+  padding:6px 14px;border-radius:40px;
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:.95rem;
+  border:1px solid var(--type-color);
+}
+.topbar-stats{display:flex;align-items:center;gap:20px}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:600;
+  color:var(--type-color);display:block;
+}
+.stat-label{font-size:.7rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+
+/* ── Welcome screen ──────────────────────────────────── */
+#welcome{padding:60px 0}
+.welcome-eyebrow{
+  font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--type-color);margin-bottom:16px;
+}
+.welcome-title{
+  font-size:clamp(2rem,5vw,3rem);
+  color:var(--plum);margin-bottom:8px;
+}
+.welcome-title em{color:var(--type-color);font-style:italic}
+.welcome-sub{
+  font-size:1.1rem;color:var(--plum-light);
+  max-width:520px;margin:0 0 32px;
+}
+.welcome-phases{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin:32px 0 40px;
+}
+@media(min-width:580px){.welcome-phases{grid-template-columns:repeat(4,1fr)}}
+.phase-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:12px;padding:16px 14px;
+}
+.phase-week{
+  font-size:.7rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--type-color);margin-bottom:4px;
+}
+.phase-title{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--plum)}
+.phase-desc{font-size:.78rem;color:var(--muted);margin-top:4px}
+.btn{
+  display:inline-block;
+  background:var(--type-color);color:var(--white);
+  font-family:'Lato',sans-serif;font-size:1rem;font-weight:700;
+  padding:16px 36px;border-radius:50px;border:none;cursor:pointer;
+  letter-spacing:.5px;transition:opacity .2s,transform .15s;
+}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;color:var(--type-color);
+  border:2px solid var(--type-color);
+  padding:12px 28px;font-size:.9rem;
+}
+
+/* ── Day view ────────────────────────────────────────── */
+#dayview{display:none;padding:32px 0 60px}
+.day-header{
+  display:flex;align-items:flex-start;
+  justify-content:space-between;gap:16px;
+  margin-bottom:28px;flex-wrap:wrap;
+}
+.day-number{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,10vw,5rem);
+  font-weight:700;line-height:1;
+  color:var(--type-color);opacity:.18;
+  position:absolute;top:0;right:0;
+  pointer-events:none;
+}
+.day-meta{position:relative}
+.day-week-label{
+  font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--type-color);margin-bottom:6px;
+}
+.day-theme{font-size:clamp(1.4rem,4vw,2rem);color:var(--plum)}
+.day-insight{
+  background:linear-gradient(135deg,var(--type-light),var(--blush));
+  border-left:3px solid var(--type-color);
+  border-radius:0 10px 10px 0;
+  padding:14px 18px;margin:0 0 24px;
+  font-family:'Playfair Display',serif;
+  font-style:italic;font-size:1rem;
+  color:var(--plum-light);
+}
+
+/* ── Time toggle ─────────────────────────────────────── */
+.time-toggle{
+  display:flex;gap:0;margin-bottom:24px;
+  border:1px solid var(--border);border-radius:50px;
+  overflow:hidden;width:fit-content;background:var(--white);
+}
+.time-btn{
+  padding:10px 24px;font-size:.85rem;
+  font-family:'Lato',sans-serif;font-weight:700;
+  background:transparent;border:none;cursor:pointer;
+  color:var(--muted);transition:all .2s;letter-spacing:.5px;
+}
+.time-btn.active{background:var(--type-color);color:var(--white)}
+
+/* ── Task card ───────────────────────────────────────── */
+.task-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:16px;padding:28px;margin-bottom:16px;
+  box-shadow:0 2px 12px var(--shadow);
+}
+.task-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--type-color);margin-bottom:12px;font-weight:700;
+}
+.task-label svg{width:14px;height:14px;fill:currentColor}
+.task-duration{
+  background:var(--blush);color:var(--muted);
+  font-size:.7rem;padding:3px 10px;border-radius:20px;
+  margin-left:auto;
+}
+.task-title{font-size:1.2rem;color:var(--plum);margin-bottom:10px}
+.task-body{font-size:.95rem;color:var(--plum-light);margin-bottom:16px}
+.task-action{
+  background:var(--cream);border:1px dashed var(--border);
+  border-radius:10px;padding:14px 16px;
+}
+.task-action-label{
+  font-size:.7rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:6px;
+}
+.task-action p{font-size:.9rem;color:var(--plum)}
+
+/* ── Complete button ─────────────────────────────────── */
+.complete-wrap{margin-top:28px;text-align:center}
+.btn-complete{
+  background:var(--sage);
+  font-size:1rem;padding:16px 44px;border-radius:50px;border:none;
+  color:var(--white);cursor:pointer;font-family:'Lato',sans-serif;
+  font-weight:700;letter-spacing:.5px;transition:all .2s;
+}
+.btn-complete:hover{opacity:.9;transform:translateY(-1px)}
+.btn-complete.done{background:var(--blush);color:var(--muted);cursor:default;transform:none}
+
+/* ── 30-day grid ─────────────────────────────────────── */
+.grid-section{margin-top:48px}
+.grid-title{
+  font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+}
+.week-group{margin-bottom:24px}
+.week-label{
+  font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--type-color);margin-bottom:10px;font-weight:700;
+}
+.day-dots{display:flex;gap:8px;flex-wrap:wrap}
+.day-dot{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;cursor:pointer;
+  transition:all .2s;border:2px solid transparent;
+  font-family:'Lato',sans-serif;
+}
+.day-dot.done{background:var(--sage);color:var(--white)}
+.day-dot.active{
+  background:var(--type-color);color:var(--white);
+  box-shadow:0 0 0 3px var(--type-light);
+}
+.day-dot.locked{background:var(--blush);color:var(--border);cursor:default}
+.day-dot.available{background:var(--white);border-color:var(--type-color);color:var(--type-color)}
+
+/* ── Completion screen ───────────────────────────────── */
+#complete-screen{
+  display:none;text-align:center;padding:80px 0;
+}
+.complete-icon{font-size:4rem;margin-bottom:20px}
+.complete-title{font-size:2.4rem;color:var(--plum);margin-bottom:12px}
+.complete-sub{font-size:1.1rem;color:var(--plum-light);max-width:480px;margin:0 auto 32px}
+
+/* ── Streak banner ───────────────────────────────────── */
+.streak-banner{
+  background:linear-gradient(135deg,var(--type-color),var(--rose));
+  color:var(--white);border-radius:12px;
+  padding:14px 20px;margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.streak-banner.hidden{display:none}
+.streak-icon{font-size:1.5rem}
+.streak-text strong{font-family:'Playfair Display',serif;font-size:1.1rem}
+.streak-text span{font-size:.85rem;opacity:.85;display:block}
+
+/* ── Utilities ───────────────────────────────────────── */
+.hidden{display:none!important}
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="type-badge" id="topBadge">Your Guide</div>
+    <div class="topbar-stats">
+      <div class="stat"><span class="stat-num" id="statDay">0</span><span class="stat-label">Day</span></div>
+      <div class="stat"><span class="stat-num" id="statStreak">0</span><span class="stat-label">Streak</span></div>
+      <div class="stat"><span class="stat-num" id="statPct">0%</span><span class="stat-label">Done</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<section id="welcome">
+  <div class="wrap">
+    <p class="welcome-eyebrow" id="welcomeEyebrow">Your 30-Day Marketing Plan</p>
+    <h1 class="welcome-title" id="welcomeTitle">Welcome, <em id="welcomeTypeLabel">Creator</em></h1>
+    <p class="welcome-sub" id="welcomeSub">Your personalised day-by-day guide is ready. Each day unlocks the next — and each task is designed to take 15 minutes or less.</p>
+    <div class="welcome-phases" id="welcomePhases"></div>
+    <button class="btn" onclick="startGuide()">Start Day 1 &rarr;</button>
+  </div>
+</section>
+
+<!-- DAY VIEW -->
+<section id="dayview">
+  <div class="wrap">
+    <div class="streak-banner hidden" id="streakBanner">
+      <span class="streak-icon">🔥</span>
+      <div class="streak-text">
+        <strong id="streakMsg">3-day streak!</strong>
+        <span>You're building real momentum.</span>
+      </div>
+    </div>
+
+    <div class="day-header">
+      <div class="day-meta">
+        <div class="day-week-label" id="dayWeekLabel">Week 1 · Quick Wins</div>
+        <h2 class="day-theme" id="dayTheme">Day 1 Theme</h2>
+      </div>
+    </div>
+
+    <div class="day-insight" id="dayInsight">Daily insight loads here.</div>
+
+    <div class="time-toggle">
+      <button class="time-btn" id="btnMorning" onclick="showTask('morning')">&#9728; Morning</button>
+      <button class="time-btn" id="btnEvening" onclick="showTask('evening')">&#9790; Evening</button>
+    </div>
+
+    <!-- MORNING TASK -->
+    <div id="taskMorning">
+      <div class="task-card">
+        <div class="task-label">
+          <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM8 4a.75.75 0 01.75.75v3.5l2.25 1.3a.75.75 0 01-.75 1.3L7.5 9.25A.75.75 0 017 8.5v-3.75A.75.75 0 018 4z"/></svg>
+          Morning Task
+          <span class="task-duration" id="mDuration">15 min</span>
+        </div>
+        <h3 class="task-title" id="mTitle">Task Title</h3>
+        <p class="task-body" id="mBody">Task description.</p>
+        <div class="task-action">
+          <div class="task-action-label">Your action &rarr;</div>
+          <p id="mAction">Action step.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING TASK -->
+    <div id="taskEvening" class="hidden">
+      <div class="task-card">
+        <div class="task-label">
+          <svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm8-3.5a.75.75 0 01.75.75v3l1.75 1.01a.75.75 0 01-.75 1.3l-2.25-1.3A.75.75 0 017 8.5V5.25A.75.75 0 018 4.5z"/></svg>
+          Evening Check-in
+          <span class="task-duration" id="eDuration">10 min</span>
+        </div>
+        <h3 class="task-title" id="eTitle">Evening Title</h3>
+        <p class="task-body" id="eBody">Evening description.</p>
+        <div class="task-action">
+          <div class="task-action-label">Your action &rarr;</div>
+          <p id="eAction">Action step.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="complete-wrap">
+      <button class="btn-complete" id="completeBtn" onclick="completeDay()">&#10003; Mark Day Complete</button>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 30-DAY GRID -->
+    <div class="grid-section">
+      <p class="grid-title">Your 30-day journey</p>
+      <div id="dayGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLETION SCREEN -->
+<section id="complete-screen">
+  <div class="wrap">
+    <div class="complete-icon">✨</div>
+    <h2 class="complete-title">You did it.</h2>
+    <p class="complete-sub" id="completeSub">30 days. That is not small. You showed up, you did the work, and you are not the same person who started Day 1.</p>
+    <button class="btn" onclick="resetGuide()">Start Again</button>
+  </div>
+</section>
+
+<script>
+// ── GUIDE DATA ────────────────────────────────────────────────────────────────
+
+const TYPES = {
+  'invisible-poster': {
+    label: 'The Invisible Poster',
+    tagline: 'You show up. Now let\'s make them stop scrolling.',
+    color: '#B07080', light: '#F9EEF1',
+    phases: [
+      { week:'Week 1', title:'Find Your Edge', desc:'Quick wins that create immediate difference' },
+      { week:'Week 2', title:'Carve Your Space', desc:'Patterns that make you unmissable' },
+      { week:'Week 3', title:'Build Recognition', desc:'Deepening your distinct presence' },
+      { week:'Week 4', title:'Own Your Lane', desc:'Systems that keep you visible' }
+    ],
+    days:[
+      {theme:'The Scroll Test',insight:'You can\'t stand out until you honestly see where you blend in.',morning:{title:'Read Your Posts as a Stranger',time:'15 min',task:'Pull up your last 5 posts and read them as if you\'ve never heard of yourself. Write 3 words that describe the tone and feel.',action:'Write down: what is missing? What would make a stranger stop and read more?'},evening:{title:'Your Unfair Advantage',time:'10 min',task:'List 5 things only you have lived, experienced, or know — things directly connected to the people you help.',action:'Circle the one that feels most true and most useful to your audience.'}},
+      {theme:'Your Real Voice',insight:'The version of you that speaks to a friend is more magnetic than the version that writes "content."',morning:{title:'Write It Like You\'d Say It',time:'15 min',task:'Write one post exactly how you\'d explain it to a friend over coffee. No polish, no "content voice" — just your actual words.',action:'Read it back. Circle every bit that sounds genuinely like you. Keep those parts.'},evening:{title:'Find 3 Accounts You Love',time:'10 min',task:'Think of 3 people online you actually love following. Write down WHY for each — not what they post, but how they make you feel.',action:'Identify one quality from those accounts you could bring into your own content.'}},
+      {theme:'The Opinion Post',insight:'Opinions attract the right people and repel the wrong ones. Both outcomes are exactly what you want.',morning:{title:'Write a Stance',time:'15 min',task:'Write a post that starts with your view — not a tip, not a question. Something like: "Most people think X. I\'ve found the opposite is true."',action:'Post it, even if it makes you slightly nervous.'},evening:{title:'Analyse Your Best Hook',time:'10 min',task:'Look at any post that performed above your usual. Write down exactly what made the first line work.',action:'Write that same hook 3 different ways and save them for future posts.'}},
+      {theme:'Personal Story',insight:'A story about you is never really about you — it\'s a mirror for the person reading it.',morning:{title:'Your Origin in 150 Words',time:'15 min',task:'Write the short version of why you do what you do. What happened that made this work feel necessary to you?',action:'Post it today. No edits that make it sound less like you.'},evening:{title:'Pattern Break',time:'10 min',task:'Try a format you\'ve never used before — a numbered list, a single bold sentence, a question, a "day in the life" snapshot.',action:'Create one piece in that new format.'}},
+      {theme:'Hook Mastery',insight:'The first line does not introduce your content. It earns the right to the second line.',morning:{title:'3 Hooks, Same Topic',time:'15 min',task:'Pick one topic you know well. Write 3 completely different opening lines for it — curious, bold, empathetic.',action:'Post the one that feels most like you, not the one that feels safest.'},evening:{title:'Engagement With Intention',time:'10 min',task:'Leave 5 genuine, specific comments on posts from people in your world — not "great post!" but a real thought.',action:'Notice how it feels to engage without posting your own content.'}},
+      {theme:'Behind the Work',insight:'Process is content. You don\'t have to perform. You can just show.',morning:{title:'Show the Messy Middle',time:'15 min',task:'Capture and share what you\'re actually working on right now — not the finished result, but the process.',action:'Write a caption that explains what you\'re doing and why it matters to your audience.'},evening:{title:'First Week Review',time:'10 min',task:'Look at this week\'s posts. Which one got the most response — even a small response?',action:'Write down what was different about it. This is data.'}},
+      {theme:'Quick Win Reflection',insight:'One week of honest content teaches you more than six months of playing it safe.',morning:{title:'What\'s Working?',time:'15 min',task:'Review your 5–6 posts from this week. Write down your 2 strongest topics and your 1 most natural format.',action:'Plan next week\'s content around those 2 topics and that 1 format.'},evening:{title:'Write Your Content Promise',time:'10 min',task:'Complete this sentence: "When someone follows me, they can expect to feel ______ and learn ______."',action:'Keep this somewhere visible. Every post this month should deliver on it.'}},
+      {theme:'Visual Signature',insight:'Recognition is built through repetition. Give people something to expect — then keep delivering it.',morning:{title:'Audit Your Visual Presence',time:'15 min',task:'Look at your profile or feed as a grid. Does it look like everyone else\'s in your niche? Be honest.',action:'Pick ONE consistent visual element to repeat going forward — a colour, a layout style, a way of framing images.'},evening:{title:'Contrast Post',time:'10 min',task:'Write a post using this structure: "Most people say [common advice]. Here\'s what I\'ve found instead."',action:'Post it. Contrast creates clarity.'}},
+      {theme:'Recurring Series',insight:'A series trains your audience to expect you. Expectation builds habit.',morning:{title:'Create a Series Concept',time:'15 min',task:'Design a recurring post format — something you could post weekly or fortnightly. Give it a title.',action:'Write the first entry in that series today.'},evening:{title:'Client Result Story',time:'10 min',task:'Write about someone you\'ve helped — anonymised if needed. Focus on their transformation, not your method.',action:'Let their result speak for your expertise.'}},
+      {theme:'Engagement Strategy',insight:'What you give in other people\'s comments comes back multiplied in your own.',morning:{title:'10 Thoughtful Comments',time:'20 min',task:'Leave 10 genuinely specific comments on posts in your niche today. Reference something particular about what they said.',action:'Notice who responds — these are your potential followers.'},evening:{title:'Content Audit',time:'10 min',task:'Which 2 post types have got the most response in your 10 days so far? List them.',action:'Commit to focusing 80% of your energy on those 2 types this week.'}},
+      {theme:'The Disagreement Post',insight:'Challenging a belief your audience holds is one of the fastest ways to earn their trust.',morning:{title:'Challenge Something',time:'15 min',task:'Write a post that respectfully disagrees with a common piece of advice in your niche.',action:'Post it. The people who agree with you will feel found.'},evening:{title:'Repurpose Your Best',time:'10 min',task:'Take your strongest post from the past 10 days and remake it in a different format.',action:'New format, same insight. Double the reach for the same idea.'}},
+      {theme:'Community Post',insight:'A question that invites your ideal person says: I see you, and I made this for you.',morning:{title:'Ask a Targeted Question',time:'15 min',task:'Write a question specifically designed for your ideal audience — not general, but specific to a real struggle or aspiration they have.',action:'Respond personally to every comment.'},evening:{title:'Midpoint Check',time:'10 min',task:'You are halfway through Week 2. What is noticeably different about your content compared to Day 1?',action:'Write it down. Progress you don\'t name, you don\'t keep.'}},
+      {theme:'Authority Post',insight:'Your deepest expertise is not obvious to the people who need it most. Spell it out.',morning:{title:'Write What Only You Know',time:'20 min',task:'Write your most in-depth, knowledgeable post to date — the thing you know so well you almost didn\'t think to say it.',action:'This is your authority post. Post it.'},evening:{title:'Plan Week 3',time:'10 min',task:'Using what you know is working, write a loose plan for next week\'s content.',action:'At least 4 posts planned. Include one stretch piece — something slightly outside your comfort zone.'}},
+      {theme:'Mid-Point Reflection',insight:'Two weeks in is when most people quit. The fact that you\'re here means something.',morning:{title:'What Has Changed?',time:'15 min',task:'Compare your Day 1 posts to today. Write down 3 things that are genuinely different.',action:'Take a screenshot of your best post so far. Keep it.'},evening:{title:'Engagement Sweep',time:'10 min',task:'Reply to every unanswered comment from the past two weeks.',action:'Your audience remembers who responds.'}},
+      {theme:'Signature Phrase',insight:'The people who are most remembered online are remembered for something specific.',morning:{title:'Create Something You Own',time:'15 min',task:'Create a phrase, concept, or framework that you can reference repeatedly — something that becomes associated with you.',action:'Use it in a post today.'},evening:{title:'Bio Check',time:'10 min',task:'Read your bio as a stranger would. Does it reflect the voice and focus you\'ve been developing over these 15 days?',action:'Update it if it doesn\'t.'}},
+      {theme:'The Series Continues',insight:'Consistency in a series trains your audience better than any algorithm hack.',morning:{title:'Series Post 2',time:'15 min',task:'Write the second entry in the recurring series you created on Day 9.',action:'Remind your audience that this is a series. Give it a number.'},evening:{title:'Vulnerability Check',time:'10 min',task:'Is there something true about your journey you haven\'t shared yet because it felt too personal?',action:'Write it. You don\'t have to post it today, but write it.'}},
+      {theme:'The Aspiration Post',insight:'Show people where they could be, not just where they are.',morning:{title:'Paint the After',time:'15 min',task:'Write a post entirely about what life looks like for your ideal client after working with you or following your advice.',action:'Make it specific, vivid, and real.'},evening:{title:'Competitor Gap',time:'10 min',task:'Look at 3 others in your niche. What topic or angle is nobody talking about that your audience needs?',action:'Write that post tomorrow.'}},
+      {theme:'The Gap Post',insight:'The thing no one is saying is the thing worth saying.',morning:{title:'Fill the Gap',time:'15 min',task:'Write the post you identified last night — the one covering the topic or angle missing from your niche.',action:'Post it.'},evening:{title:'Audience Question',time:'10 min',task:'Ask directly: "What\'s the one thing about [your topic] you wish someone would explain clearly?"',action:'Every answer is a future post.'}},
+      {theme:'Repurpose Week',insight:'One idea, fully explored, is worth more than ten ideas half-expressed.',morning:{title:'One Idea, Five Ways',time:'20 min',task:'Take your single best insight from this month and express it in 5 different ways — story, list, question, opinion, tip.',action:'Schedule one per day for the next 5 days.'},evening:{title:'Three-Week Check',time:'10 min',task:'How has your audience responded to your content this week compared to Week 1?',action:'Write down 3 concrete changes you notice.'}},
+      {theme:'Testimonial Story',insight:'Your clients\' words are more powerful than your own.',morning:{title:'Share a Result',time:'15 min',task:'Write about a real result someone achieved through your work. Focus on their journey, their words, their win.',action:'Ask them if you can share it verbatim — real words always outperform paraphrasing.'},evening:{title:'Week 4 Preview',time:'10 min',task:'Look ahead at Days 22–30. You are entering the mastery phase.',action:'Write down what you want your content to stand for by Day 30.'}},
+      {theme:'Your Content Promise',insight:'Every post is either building your reputation or diluting it.',morning:{title:'Define What You Stand For',time:'15 min',task:'Write your content promise as one clear sentence: "I help [who] feel/do/become [what] by showing up as [how]."',action:'Check this week\'s content against it. Does every post deliver?'},evening:{title:'Visibility Stretch',time:'10 min',task:'Post somewhere you\'ve been avoiding — a different platform, a group, a comment section with a larger audience.',action:'Start small. Just show up somewhere new.'}},
+      {theme:'Collaboration',insight:'The fastest way to reach new audiences is through people who already have them.',morning:{title:'Draft a Collaboration Ask',time:'20 min',task:'Identify one person whose audience overlaps with yours. Write the message you\'d send to explore working together — a guest post, a live, a joint piece.',action:'Send it.'},evening:{title:'Engagement Window',time:'10 min',task:'Set a 15-minute daily engagement window at the same time each day.',action:'Block it in your calendar as a recurring appointment.'}},
+      {theme:'Systems Day',insight:'You cannot sustain what you don\'t schedule.',morning:{title:'Your Weekly Content Plan',time:'20 min',task:'Map out a simple, repeatable weekly content schedule — specific days, specific formats, specific times.',action:'Write it down and block it in your calendar.'},evening:{title:'The Prediction Post',time:'10 min',task:'Write a bold prediction about where your niche or industry is heading.',action:'Back it up with what you\'ve observed. Post it tomorrow.'}},
+      {theme:'The Bold Take',insight:'The most respected voices are not the loudest — they are the most consistent and the most honest.',morning:{title:'Post Your Prediction',time:'15 min',task:'Post the prediction you drafted last night. Own it.',action:'A bold opinion, stated clearly, earns more trust than ten safe tips.'},evening:{title:'Testimonial Collection',time:'10 min',task:'Ask 3 clients, customers, or engaged followers for a short quote about what your content has given them.',action:'Send the messages tonight.'}},
+      {theme:'Future-Cast',insight:'Your job is not just to tell people where they are. It\'s to show them where they could go.',morning:{title:'Where Will They Be?',time:'15 min',task:'Write a post describing exactly where your ideal follower will be in 90 days if they consistently apply what you share.',action:'Make it specific, warm, and true.'},evening:{title:'Brand Consistency Audit',time:'10 min',task:'Check your bio, profile photo, pinned posts, and recent content. Do they all tell the same story?',action:'Fix the biggest inconsistency today.'}},
+      {theme:'Depth Post',insight:'Surface content attracts attention. Deep content builds loyalty.',morning:{title:'Go Deep on One Thing',time:'20 min',task:'Pick the single topic you know most deeply and write the most thorough, honest, valuable thing you\'ve ever written about it.',action:'Post it.'},evening:{title:'Response to Testimonials',time:'10 min',task:'Did anyone respond to your testimonial request from Day 24? Draft a post using their exact words.',action:'Real language from real people is your most powerful content.'}},
+      {theme:'The Invitation',insight:'Clarity in your offer is an act of service, not self-promotion.',morning:{title:'Mention What You Do',time:'15 min',task:'Write a post that clearly, warmly, and directly mentions your offer — without apologising for it and without being pushy.',action:'Your audience cannot buy what they don\'t know exists.'},evening:{title:'Referral Language',time:'10 min',task:'Write out exactly what your ideal client would say to a friend when recommending you.',action:'That language is your marketing. Use it in your bio, posts, and offers.'}},
+      {theme:'The Legacy Post',insight:'What do you want someone to remember after reading a year of your content?',morning:{title:'Write Your Manifesto',time:'20 min',task:'Write the post that most completely captures your view, your values, and what you believe for the people you serve.',action:'This is your most important post. Take time on it.'},evening:{title:'Plan Month 2',time:'10 min',task:'You have 3 days left. Looking ahead — what will you do differently in Month 2 based on everything you\'ve learned?',action:'Write down 3 commitments.'}},
+      {theme:'Second to Last',insight:'What you\'ve built this month is the foundation, not the ceiling.',morning:{title:'Your Top 5',time:'15 min',task:'Identify your 5 best-performing posts from these 30 days. Write down what they have in common.',action:'This is your content blueprint going forward.'},evening:{title:'Write a Thank-You Post',time:'10 min',task:'Write a post thanking your audience for showing up, engaging, and teaching you what they need.',action:'Gratitude is underused in content. Post it.'}},
+      {theme:'Day 30',insight:'You are not the same person who started Day 1.',morning:{title:'The Full Review',time:'20 min',task:'Look back over 30 days. Write the answer to: "What do I know now about my voice, my audience, and my content that I didn\'t know before?"',action:'Save this. It is your new starting point.'},evening:{title:'Set Month 2 Intentions',time:'15 min',task:'Write 3 intentions for Month 2. Not goals — intentions. The way you want to show up.',action:'You are no longer invisible. Act accordingly.'}}
+    ]
+  },
+
+  'tech-tangled': {
+    label: 'The Tech-Tangled Creator',
+    tagline: 'Great content. Now let\'s build the system behind it.',
+    color: '#6B8DAE', light: '#EAF0F6',
+    phases: [
+      { week:'Week 1', title:'Clear the Clutter', desc:'Simplify your tools and find what works' },
+      { week:'Week 2', title:'Build Your System', desc:'Create a repeatable content workflow' },
+      { week:'Week 3', title:'Make It Easier', desc:'Batch, template, and automate the basics' },
+      { week:'Week 4', title:'Your Content Machine', desc:'Scale what\'s working' }
+    ],
+    days:[
+      {theme:'The Tool Audit',insight:'A simple system you use beats a perfect system you avoid.',morning:{title:'List Every Tool You Use',time:'15 min',task:'Write down every app, platform, and tool you currently use for content creation — from creation to posting.',action:'Circle the 3 you actually use most. The rest are noise.'},evening:{title:'The One Platform Rule',time:'10 min',task:'Choose ONE platform to give your full focus for these 30 days. Not two. One.',action:'Write down why you chose it and what success looks like there.'}},
+      {theme:'Simplify First',insight:'You do not need more tools. You need fewer, used consistently.',morning:{title:'Delete the Unused',time:'15 min',task:'Cancel subscriptions or delete apps you haven\'t used in 30 days. Be ruthless.',action:'How much simpler does your workflow feel now?'},evening:{title:'One Canva Template',time:'15 min',task:'Create or tidy up one reusable post template in Canva — one that matches your brand and that you\'ll actually use.',action:'Save it somewhere you can find it in under 10 seconds.'}},
+      {theme:'Caption Formula',insight:'A repeatable structure frees your creativity — it doesn\'t restrict it.',morning:{title:'Learn One Caption Structure',time:'15 min',task:'Use this formula: Hook → Context → Value → Call to Action. Write one full post using it.',action:'Save the formula somewhere visible. Use it every time you\'re stuck.'},evening:{title:'Create 2 More Templates',time:'15 min',task:'Add 2 more reusable design templates to your Canva — a quote format and a tips format.',action:'You now have a basic visual library. Use it.'}},
+      {theme:'First Batch Day',insight:'Creating in bulk is a skill. Today you start building it.',morning:{title:'Batch 3 Posts in One Sitting',time:'45 min',task:'Set a timer. Create 3 complete posts — image and caption — without stopping to overthink.',action:'Done beats perfect. Schedule or post all 3.'},evening:{title:'Your Posting Schedule',time:'10 min',task:'Write the simplest posting schedule you can actually keep — not the one you think you should keep.',action:'Commit to it. Write it down. Start tomorrow.'}},
+      {theme:'Content Pillars',insight:'Three clear topics are more powerful than ten vague ones.',morning:{title:'Define Your 3 Pillars',time:'15 min',task:'Write down the 3 topics your ideal client needs most — the 3 problems you can always speak to.',action:'Check: does this week\'s content map to at least one of them?'},evening:{title:'Hashtag & Keyword Set',time:'15 min',task:'Research and build a saved set of 10–15 hashtags or keywords relevant to your ideal client on your chosen platform.',action:'Save them somewhere accessible. Use consistently from today.'}},
+      {theme:'Analytics Check',insight:'What gets measured gets improved. What gets ignored stays stuck.',morning:{title:'Look at Your Numbers',time:'15 min',task:'Check your analytics on your chosen platform. Which posts got the most reach, engagement, or saves?',action:'Write down the top 2 patterns. Create more of this.'},evening:{title:'Caption Template Set',time:'15 min',task:'Write 3 fill-in-the-blank caption templates based on your best-performing posts.',action:'Templates based on what already works are your shortcut.'}},
+      {theme:'Week 1 Review',insight:'A week of data is worth more than a month of guessing.',morning:{title:'What\'s Working?',time:'15 min',task:'Review the week. Which post type or topic performed best? What did you post consistently?',action:'Write a one-paragraph summary of your Week 1 findings.'},evening:{title:'Simplicity Score',time:'10 min',task:'Rate your current workflow from 1–10 for simplicity. Write down what would move it 2 points higher.',action:'Implement one of those improvements tomorrow.'}},
+      {theme:'The Weekly Template',insight:'Your weekly plan is not a creative constraint — it\'s a creative container.',morning:{title:'Build a One-Page Weekly Plan',time:'20 min',task:'Create a simple table: Day — Platform — Format — Topic. Map out next week entirely.',action:'Use this every Sunday going forward.'},evening:{title:'Repurpose Formula',time:'15 min',task:'Learn to turn one idea into 3 pieces: a long post, a short post, and a story or short video.',action:'Practice this with one idea today.'}},
+      {theme:'Batching Week 2',insight:'The content you make today is the breathing room you have next week.',morning:{title:'Create a Full Week in One Session',time:'90 min',task:'Sit down with your weekly plan and create all content for next week in one go.',action:'Schedule it all. You now have a full week done. That\'s leverage.'},evening:{title:'One-Sentence Hooks',time:'15 min',task:'Write 10 strong opening lines for future posts — one sentence each.',action:'Save them. Next time you\'re stuck on a hook, pick from this list.'}},
+      {theme:'Email Foundation',insight:'Social media rents your audience. Email owns it.',morning:{title:'Your Welcome Email',time:'20 min',task:'Review your email welcome sequence — does it sound like you? Does it lead your new subscriber somewhere useful?',action:'Rewrite the first email if it doesn\'t reflect who you are today.'},evening:{title:'Mid-Week Engagement',time:'15 min',task:'Set a 15-minute daily engagement window. Same time, every day.',action:'Block it in your calendar now as a recurring event.'}},
+      {theme:'The Evergreen Post',insight:'Evergreen content works while you sleep.',morning:{title:'Write One Timeless Post',time:'20 min',task:'Write a post that will be as useful in 6 months as it is today — no trends, no time-stamps, just timeless value.',action:'This becomes a pinned post or a regular reshare.'},evening:{title:'Content Pillar Check',time:'10 min',task:'Review this week\'s content. Does each post belong to one of your 3 pillars?',action:'Anything off-pillar should be rare, not regular.'}},
+      {theme:'The Story Bank',insight:'Your day-to-day life is content. You just have to start noticing.',morning:{title:'Capture 5 Moments',time:'All day',task:'Today, capture 5 behind-the-scenes moments as you work — a photo, a voice note, a quick video, a line of text.',action:'These form your authentic content bank. Use them this week.'},evening:{title:'Mid-Point System Review',time:'15 min',task:'Review your workflow so far. What is still taking too long? What has become easier?',action:'Write down your 2 biggest workflow wins and your 1 remaining bottleneck.'}},
+      {theme:'Repurpose Deep Dive',insight:'One excellent idea deserves to reach every part of your audience.',morning:{title:'One Idea, Five Formats',time:'30 min',task:'Take your best-performing post and recreate it as: a quote image, a short video script, a story, a tip list, and a question post.',action:'You now have 5 pieces of content from one idea.'},evening:{title:'Week 3 Content Plan',time:'15 min',task:'Plan Week 3 entirely — using your template, your pillars, and the content you\'ve batched.',action:'You should have almost nothing left to create on the day.'}},
+      {theme:'Mid-Point Review',insight:'By now, creating content should feel less overwhelming. That\'s the system working.',morning:{title:'Two Weeks of Evidence',time:'15 min',task:'Look back at your analytics across both weeks. What has improved? What hasn\'t moved?',action:'Write a clear "what\'s working / what\'s not" summary.'},evening:{title:'Ask Your Audience',time:'10 min',task:'Post a direct question asking your audience what they\'d like more of from you.',action:'Use their answers to inform Weeks 3 and 4.'}},
+      {theme:'Template Library',insight:'Templates are not cheating. They\'re how professionals move faster.',morning:{title:'Build Your Caption Library',time:'20 min',task:'Write 5 fill-in-the-blank caption templates covering your 3 pillars.',action:'Add them to a doc you\'ll actually use, not a folder you\'ll forget.'},evening:{title:'Automation Check',time:'15 min',task:'What one thing in your workflow could be scheduled or automated this week?',action:'Set it up tonight. Even scheduling posts 3 days ahead counts.'}},
+      {theme:'Batch Week 3',insight:'When you create in bulk, you show up consistently even on hard days.',morning:{title:'Two-Week Batch Session',time:'90 min',task:'Create 2 weeks of content in one 90-minute session. Use your templates.',action:'Schedule everything. Your future self will thank you.'},evening:{title:'Engagement Window Check',time:'10 min',task:'Is your daily 15-minute engagement window becoming a habit?',action:'If not, move it to a time that works better. Consistency matters more than timing.'}},
+      {theme:'The Monthly Calendar',insight:'A monthly theme gives your audience something to look forward to.',morning:{title:'Build a Monthly Content Calendar',time:'20 min',task:'Map out next month with a theme per week — connecting each week to a topic, offer, or season.',action:'Pin this calendar somewhere visible.'},evening:{title:'Welcome Sequence Review',time:'15 min',task:'Re-read your email welcome sequence. Does it lead your subscriber to your offer or next step?',action:'If not, add one clear CTA to the final email.'}},
+      {theme:'The System Document',insight:'If you can\'t explain your system, you can\'t scale it.',morning:{title:'Write Out Your Full Workflow',time:'20 min',task:'Document your complete content system on one page — from idea to posting to engaging.',action:'If you disappeared for a week, could someone follow this? That\'s the standard.'},evening:{title:'Three-Week Win',time:'10 min',task:'Write down your single biggest workflow improvement from the past 3 weeks.',action:'This is proof your system is working.'}},
+      {theme:'Evergreen Week',insight:'The content that survives is the content that serves.',morning:{title:'Create 3 Evergreen Posts',time:'30 min',task:'Write 3 posts that are as useful today as they will be in 12 months.',action:'Schedule them across the next 3 weeks. Set and forget.'},evening:{title:'Audience Journey Check',time:'15 min',task:'Follow your own content journey as a stranger would. Does it lead somewhere?',action:'Every post should have a logical next step — a follow, a comment, a click, a purchase.'}},
+      {theme:'Delegate and Scale',insight:'The goal is not to do more. It\'s to do less, better.',morning:{title:'What Could You Hand Off?',time:'15 min',task:'Write down every step in your content creation process. Circle anything you could eventually delegate or automate.',action:'You don\'t have to act on this today — but knowing it changes how you design your system.'},evening:{title:'Week 4 Prep',time:'15 min',task:'Plan your final 10 days. You\'re in the mastery phase now.',action:'What does your content system look like at its best?'}},
+      {theme:'Quarterly Planning',insight:'A creator with a quarterly vision creates with direction, not just intention.',morning:{title:'Plan the Next 90 Days',time:'30 min',task:'Map your next 3 months with one theme per month. Connect each theme to a business goal or offer.',action:'Big picture clarity changes your day-to-day decisions.'},evening:{title:'Content Multiplier',time:'15 min',task:'Identify your 3 best posts ever. Plan how to repurpose each one twice more.',action:'Great content deserves more than one audience.'}},
+      {theme:'Pitch Your System',insight:'The best system is one you could teach someone else.',morning:{title:'Record a Walkthrough',time:'20 min',task:'Record a short video or voice note walking through your content system — as if explaining it to a friend starting out.',action:'Post it. Teaching your process is content, and it positions you as an expert.'},evening:{title:'Analytics Deep Dive',time:'15 min',task:'Go back 30 days in your analytics. What is your single best-performing post type?',action:'Double your investment in that type for Month 2.'}},
+      {theme:'The Offer Connection',insight:'Content without a destination is a hobby. Content with a destination is a business.',morning:{title:'Does Your Content Lead Somewhere?',time:'20 min',task:'Audit your last 10 posts. How many of them have a clear next step — a CTA, an offer mention, a link?',action:'Add a soft CTA to every post going forward. Not salesy. Just directional.'},evening:{title:'Simplicity Final Check',time:'10 min',task:'Rate your workflow now from 1–10. Compare to your Week 1 score.',action:'Write down what moved the needle most.'}},
+      {theme:'The Testimonial Post',insight:'Your clients\' results are your most powerful content.',morning:{title:'Document a Transformation',time:'20 min',task:'Write a detailed post about a result someone achieved through your work or content.',action:'Use their real language where possible.'},evening:{title:'Month 2 System',time:'15 min',task:'Write out what your content system will look like in Month 2 — how many posts, which platforms, how much time.',action:'Your system should be getting easier, not harder.'}},
+      {theme:'The Referral Post',insight:'Word of mouth starts with content worth sharing.',morning:{title:'Create a Shareable Post',time:'20 min',task:'Write a post so useful or resonant that your ideal client would share it with a friend.',action:'Post it and ask people to share it if it helps them.'},evening:{title:'Engagement Review',time:'10 min',task:'Is your daily engagement window working? Are you building relationships?',action:'Comment on 5 people\'s posts tonight before you close the app.'}},
+      {theme:'Legacy Content',insight:'What you build now creates the foundation for everything that follows.',morning:{title:'Your Cornerstone Post',time:'25 min',task:'Write the most comprehensive, useful piece of content you\'ve ever written on your core topic.',action:'This becomes your pinned post, your welcome content, your best introduction.'},evening:{title:'Set Month 2 Intentions',time:'15 min',task:'Write 3 commitments for Month 2. What will you keep? What will you improve? What will you let go?',action:'Write them somewhere you\'ll see them daily.'}},
+      {theme:'Second to Last',insight:'The system is yours now.',morning:{title:'Document Your Wins',time:'20 min',task:'Write down every workflow improvement you\'ve made in 30 days.',action:'This is your evidence. Save it.'},evening:{title:'Delegate List',time:'15 min',task:'Write a list of everything you do in your content process. Star the things you\'d hire someone to do first.',action:'This is your roadmap to scaling.'}},
+      {theme:'Day 30',insight:'You started overwhelmed. You\'re finishing with a system.',morning:{title:'Full Review',time:'20 min',task:'Look back over 30 days. What has changed about how you create content? Write it out.',action:'Save this as your content system origin story.'},evening:{title:'Month 2 Launch',time:'15 min',task:'Plan your first week of Month 2 using everything you\'ve built.',action:'You have a content machine. Now scale it.'}}
+    ]
+  },
+
+  'frozen-starter': {
+    label: 'The Frozen Starter',
+    tagline: 'You know what to do. Let\'s make fear irrelevant.',
+    color: '#8F72B0', light: '#F2EDF8',
+    phases: [
+      { week:'Week 1', title:'Prove Fear Wrong', desc:'Post before you\'re ready. Survive.' },
+      { week:'Week 2', title:'Build the Muscle', desc:'Courage grows with every post' },
+      { week:'Week 3', title:'Find Your Flow', desc:'Discover your most natural format' },
+      { week:'Week 4', title:'Claim Your Space', desc:'Show up fully, with intention' }
+    ],
+    days:[
+      {theme:'The Fear List',insight:'Fear unnamed is fear in charge. Fear named is just information.',morning:{title:'Get It All Out',time:'15 min',task:'Write down every single fear you have about posting publicly online. No filter. Just get it all on paper.',action:'Next to each fear, write the realistic worst case — not the catastrophic version, the actual realistic one. It\'s usually much smaller.'},evening:{title:'The Evidence Check',time:'10 min',task:'Think of one person whose content you admire. They felt this too when they started.',action:'Write: "The only difference between me and someone who posts confidently is that they kept going." Keep this somewhere visible.'}},
+      {theme:'The Smallest Post',insight:'The only way out is through. The way through is one tiny step.',morning:{title:'Post One Sentence',time:'10 min',task:'Write and post the smallest thing possible — one sentence, one honest thought, one question. That\'s all.',action:'Post it without editing it more than twice. Done.'},evening:{title:'You Survived',time:'10 min',task:'The post is up. Nothing catastrophic happened.',action:'Write down exactly how you feel now compared to how you feared you\'d feel. Keep this for hard days.'}},
+      {theme:'The Safe Share',insight:'Personal does not have to mean vulnerable. You choose your depth.',morning:{title:'Something True and Safe',time:'10 min',task:'Share something personal but comfortable — a book you love, a morning ritual, a place that makes you happy.',action:'Post it. People respond to the real you more than the polished version.'},evening:{title:'Watch What Happens',time:'10 min',task:'Check the response — even a small one.',action:'Write down: who responded? How did it feel to receive that? This is what connection looks like.'}},
+      {theme:'Low-Stakes Visibility',insight:'Sharing is not always creating. Showing up counts.',morning:{title:'Repost With Your Voice',time:'10 min',task:'Repost or share someone else\'s content, and add 2–3 sentences of your own perspective on it.',action:'Your thoughts are your contribution. They don\'t have to be original to be valuable.'},evening:{title:'The 3-Post Check',time:'10 min',task:'You\'ve now posted 3 times. Look back at them.',action:'Write: "Before I started, I was afraid of ______. Now I know that ______."'}},
+      {theme:'Behind the Scenes',insight:'Imperfect and real is always more interesting than polished and hollow.',morning:{title:'Show Your World',time:'10 min',task:'Capture your workspace, your notebook, your coffee, the view from where you work. Post it with one honest sentence.',action:'Behind-the-scenes content requires zero performance.'},evening:{title:'What You Noticed',time:'10 min',task:'Which of this week\'s posts felt the most comfortable to create?',action:'That\'s your entry point. Note it.'}},
+      {theme:'Let Them Talk',insight:'Asking a question is showing up without having to perform.',morning:{title:'Ask Something Real',time:'10 min',task:'Post a question you genuinely want the answer to — something relevant to your audience.',action:'Respond to every reply personally.'},evening:{title:'The Engagement Practice',time:'15 min',task:'Comment genuinely on 5 other people\'s posts today.',action:'Being seen in someone else\'s space is still visibility. It still counts.'}},
+      {theme:'Week 1 Brave Review',insight:'One week of showing up scared is worth a year of waiting to feel ready.',morning:{title:'Count Your Posts',time:'15 min',task:'You\'ve posted 4–6 times this week. Read them back as a stranger would.',action:'Write: "A month ago I wouldn\'t have posted any of these. Now I have." That\'s growth.'},evening:{title:'Fear Progress',time:'10 min',task:'Rate your fear of posting from 1–10 today. Compare it to Day 1.',action:'Write down what changed — even slightly. Progress you don\'t name, you don\'t keep.'}},
+      {theme:'The Imperfect Post',insight:'Perfect content that stays in your drafts helps no one.',morning:{title:'Post Before It\'s Ready',time:'15 min',task:'Write a post and publish it before you feel fully satisfied with it. Not sloppy — just not endlessly polished.',action:'The response you get will teach you more than one more hour of editing.'},evening:{title:'The Response Check',time:'10 min',task:'What was the actual response to today\'s imperfect post?',action:'Write it down. It was probably better than your fear predicted.'}},
+      {theme:'Your Why',insight:'Your reason for doing this is stronger than any fear. Lead with it.',morning:{title:'Write Your Why',time:'15 min',task:'Write about why you started your business — the real reason, not the polished version. What happened? What needed to change?',action:'Post it. Your why is always worth saying.'},evening:{title:'Why This Matters',time:'10 min',task:'Think about one specific person your work could help. Write her name — real or imagined.',action:'Every time you hesitate to post, think of her.'}},
+      {theme:'The Mistake Post',insight:'Vulnerability is not weakness in content. It is the fastest path to trust.',morning:{title:'Share What You Got Wrong',time:'15 min',task:'Write about a mistake you made and what it taught you — in your business, your marketing, your life.',action:'Post it. Imperfection makes you credible, not less.'},evening:{title:'Receive the Response',time:'10 min',task:'How did your audience respond to vulnerability?',action:'Write it down. This is your evidence that real beats polished.'}},
+      {theme:'Talking About Others',insight:'Other people\'s results are the easiest version of self-promotion.',morning:{title:'A Client or Customer Story',time:'15 min',task:'Write about someone you\'ve helped — anonymised if needed. Focus on their transformation, not your expertise.',action:'Less personal risk. Still completely authentic.'},evening:{title:'Fear Inventory',time:'10 min',task:'What specifically is still making you hesitate to post?',action:'Write it down. Name it. Then ask: is this a real risk or just a feeling?'}},
+      {theme:'The 30-Second Video',insight:'The video you almost don\'t post is usually the one that connects most.',morning:{title:'Record and Post',time:'15 min',task:'Record a 30-second video. No script. No filter. No edits. Just you, speaking directly to your audience.',action:'Post it. This is the most important thing you\'ll do this week.'},evening:{title:'What Happened',time:'10 min',task:'How do you feel having posted a video?',action:'Write it down. Compare it to how you feared you\'d feel.'}},
+      {theme:'Engagement as Visibility',insight:'Being seen in other people\'s spaces is practice for being seen in your own.',morning:{title:'Comment on 10 Posts',time:'20 min',task:'Leave 10 genuine, specific comments in your niche today — not "great post" but real responses.',action:'Notice how it feels to engage before posting. It\'s a gentler form of visibility.'},evening:{title:'Fear Progress Check',time:'10 min',task:'You are at Day 13. Rate your fear of posting from 1–10 now.',action:'It will be lower than Day 1. Write down what is different.'}},
+      {theme:'Mid-Point Reflection',insight:'Fourteen days of showing up scared is fourteen days of courage.',morning:{title:'What Has Changed?',time:'15 min',task:'Compare your Day 1 posts to today\'s. What is genuinely different?',action:'Write 3 things. Read them twice. You are growing.'},evening:{title:'Plan Week 3',time:'10 min',task:'What format has felt most natural so far? What topic connects best with your audience?',action:'Plan Week 3 around those answers.'}},
+      {theme:'Your Format',insight:'The right format makes showing up feel sustainable.',morning:{title:'Identify Your Natural Format',time:'15 min',task:'Look back at your 14 days. Which post type felt most natural — stories, tips, opinions, questions, videos?',action:'Create more of that format this week.'},evening:{title:'Planning Reduces Fear',time:'15 min',task:'Plan next week\'s content today — all of it.',action:'Knowing what\'s coming removes the daily decision that triggers hesitation.'}},
+      {theme:'The Teaching Post',insight:'Teaching is the lowest-resistance form of expert content.',morning:{title:'Share What You Know',time:'15 min',task:'Write a post that teaches one thing you know well. Explain it simply, clearly, kindly.',action:'Teaching builds trust without the discomfort of self-promotion.'},evening:{title:'Engagement Matters',time:'15 min',task:'Reply to every comment you\'ve received in the past 7 days.',action:'Your audience remembers who responds.'}},
+      {theme:'Celebrate Others',insight:'Generosity online is magnetic and costs you nothing.',morning:{title:'Public Celebration',time:'10 min',task:'Write a post celebrating someone else\'s win — a client, a colleague, a follower. Tag them.',action:'Post it. Lifting others lifts your own visibility.'},evening:{title:'What Feels Easy Now?',time:'10 min',task:'What type of content feels genuinely easier than it did on Day 1?',action:'Write it down. This is your evidence of growth.'}},
+      {theme:'Your Opinion',insight:'Opinions attract the right people and repel the wrong ones. Both are what you want.',morning:{title:'One Thing You Believe',time:'15 min',task:'Write one honest opinion about your niche — something you actually believe, not what\'s expected.',action:'Post it. Your perspective is not everyone\'s, and that is precisely its value.'},evening:{title:'The Fear Scale',time:'10 min',task:'Rate today\'s fear level from 1–10 before you posted. And after.',action:'The gap between those two numbers is your courage muscle at work.'}},
+      {theme:'Process Post',insight:'How you do things is as interesting as what you do.',morning:{title:'Show the Process',time:'15 min',task:'Walk your audience through how you do something in your work — step by step, in your own words.',action:'Process posts demystify expertise and build deep trust.'},evening:{title:'Three-Week Reflection',time:'10 min',task:'What specifically has shifted in you over 3 weeks of showing up?',action:'Write it in one paragraph. This is the truth about who you\'re becoming.'}},
+      {theme:'Forward Look',insight:'You don\'t have to see the whole path. You just have to see the next step.',morning:{title:'The Week 4 Intention',time:'15 min',task:'Week 4 is about claiming your space fully. Write down what that means for you.',action:'What would it look like to post with full confidence? Write it.'},evening:{title:'Audience Thank You',time:'10 min',task:'Write a brief post thanking the people who have engaged with your content this month.',action:'Gratitude is underused. Use it.'}},
+      {theme:'Claim Your Space',insight:'You are allowed to take up space. You always were.',morning:{title:'The Clear Statement',time:'15 min',task:'Write clearly and warmly who you help and how — one strong, direct sentence. No over-explaining.',action:'Update your bio to reflect this today.'},evening:{title:'Bio Update',time:'15 min',task:'Review your bio on every platform you use.',action:'Does it say exactly who you help and what they get? Fix it if it doesn\'t.'}},
+      {theme:'Mention Your Offer',insight:'You are not selling. You are telling people how you can help them.',morning:{title:'Say What You Do',time:'15 min',task:'Write a post that mentions your offer naturally — not as a sales pitch but as part of your story.',action:'Your audience cannot buy what they don\'t know exists.'},evening:{title:'The Permission Slip',time:'10 min',task:'Write yourself a permission slip: "I am allowed to talk about my work. It is how I help people."',action:'Read it before every post this week.'}},
+      {theme:'Outreach',insight:'Real connection starts with one genuine message.',morning:{title:'Thank Your Engaged Followers',time:'20 min',task:'Send a personal DM to 3 people who have engaged with your content this month — just to say thank you.',action:'No pitch. Just gratitude. Relationship first.'},evening:{title:'Streak Check',time:'10 min',task:'How many consecutive days have you posted or engaged this week?',action:'Whatever the number — acknowledge it. You are showing up.'}},
+      {theme:'Collaboration Ask',insight:'The door only opens if you knock.',morning:{title:'Draft the Message',time:'20 min',task:'Write a message to one person about collaborating — a joint Live, a guest post, a shared audience moment.',action:'Send it. Or schedule it for tomorrow. But write it today.'},evening:{title:'Commitment Schedule',time:'15 min',task:'Write down your posting commitment for Month 2 — specific days, specific times.',action:'Block them in your calendar as non-negotiable appointments.'}},
+      {theme:'Stretch Post',insight:'The thing you\'ve been avoiding is usually the thing that connects most.',morning:{title:'Post Where You\'ve Been Hiding',time:'20 min',task:'Post on a platform or in a space you\'ve been avoiding — a group, a different platform, a comment section with a larger audience.',action:'Start small. Just show up somewhere new.'},evening:{title:'Fear Then vs Now',time:'10 min',task:'Write your fear score from Day 1 versus today.',action:'The gap is your courage. Own it.'}},
+      {theme:'Ask for the Sale',insight:'A clear, direct ask is a service — it lets people say yes.',morning:{title:'The Direct CTA',time:'15 min',task:'Write a post with a clear, specific call to action — asking people to take one defined next step.',action:'Post it. You are allowed to ask.'},evening:{title:'What Changed',time:'10 min',task:'How does asking feel now compared to how you imagined it would on Day 1?',action:'Write it down. This is your evidence.'}},
+      {theme:'Second to Last',insight:'What you\'ve built this month is not content. It\'s confidence.',morning:{title:'Document the Journey',time:'20 min',task:'Write down every fear from Day 1 that no longer controls you.',action:'This is your evidence. Keep it.'},evening:{title:'Month 2 Commitments',time:'15 min',task:'Write 3 commitments for Month 2 based on what you\'ve learned about yourself.',action:'You know what you\'re capable of now.'}},
+      {theme:'Day 30',insight:'You are not the same person who was too afraid to post. You proved fear wrong.',morning:{title:'The Full Truth',time:'20 min',task:'Write the answer to: "What do I know about myself now that I didn\'t know on Day 1?"',action:'Save this. Read it whenever fear returns.'},evening:{title:'You Are Not Frozen',time:'15 min',task:'Write one final post: a reflection on your journey this month — honest, warm, and real.',action:'Post it. You\'ve earned every word.'}}
+    ]
+  },
+
+  'unclear-communicator': {
+    label: 'The Unclear Communicator',
+    tagline: 'You\'re posting. Now let\'s make sure the right person hears it.',
+    color: '#6B9E7A', light: '#EBF4EE',
+    phases: [
+      { week:'Week 1', title:'Find Your One Person', desc:'Clarity on exactly who you\'re talking to' },
+      { week:'Week 2', title:'Sharpen Your Message', desc:'Language that speaks directly to her' },
+      { week:'Week 3', title:'Consistent Clarity', desc:'Make it unmistakable, every time' },
+      { week:'Week 4', title:'Own Your Message', desc:'Your clear voice, fully expressed' }
+    ],
+    days:[
+      {theme:'The Blur Test',insight:'Clarity is not about saying less. It\'s about saying it to someone specific.',morning:{title:'Who Are You Writing For?',time:'15 min',task:'Read your last 5 posts out loud. After each one, ask: who exactly is this for? Write the answer.',action:'If you cannot name a specific type of person after each post, that\'s where the blur lives.'},evening:{title:'Your One Person',time:'15 min',task:'Write the name, age, situation, and deepest worry of one real person you genuinely want to help.',action:'Keep this document. You\'ll come back to it every single day.'}},
+      {theme:'Your Ideal Client',insight:'You cannot reach everyone. Trying to is why no one feels reached.',morning:{title:'The One-Page Profile',time:'20 min',task:'Expand your ideal client profile — what does she want most? What has she already tried? What keeps her up at night?',action:'Make this so specific that if she read it, she\'d think you wrote it about her.'},evening:{title:'Her Language',time:'15 min',task:'Write 10 phrases your ideal client actually uses — her exact words for her problems and aspirations.',action:'Use these words in your content, not your version of them.'}},
+      {theme:'The Niche Statement',insight:'One clear sentence is more powerful than a paragraph of explanation.',morning:{title:'"I Help…" Completed',time:'15 min',task:'Write your niche statement: "I help [who] do [what] so they can [result]."',action:'Write it 3 different ways until it sounds like you, not a template.'},evening:{title:'Post in Her Language',time:'10 min',task:'Take one of the phrases from your Day 2 list and build a post around it.',action:'When you use her words, she feels seen.'}},
+      {theme:'The Rewrite',insight:'Every old post is a chance to speak more clearly.',morning:{title:'Rewrite for One Person',time:'20 min',task:'Take one of your older posts and rewrite it entirely for your one specific person.',action:'Compare both versions. Notice how much sharper the new one is.'},evening:{title:'Problem-First Writing',time:'15 min',task:'Write a post that opens with her problem — not your solution, her pain.',action:'Problem-first writing earns attention faster than solution-first.'}},
+      {theme:'First Clarity Win',insight:'One clear post is worth ten broad ones.',morning:{title:'Post the Clearest Thing You\'ve Written',time:'10 min',task:'Look at everything you\'ve written this week. Post the piece that speaks most directly to your one person.',action:'Post it. This is your new standard.'},evening:{title:'Clarity Check',time:'10 min',task:'Read back your content from Days 1–5. Can you see improvement in focus?',action:'Write down the single most important thing you\'ve learned about who you\'re writing for.'}},
+      {theme:'Content Pillars',insight:'Three clear topics your ideal client cares about is a content strategy.',morning:{title:'Define Your 3 Pillars',time:'15 min',task:'Write the 3 topics your ideal client most needs help with — the 3 problems she keeps coming back to.',action:'Check: does this week\'s content map to at least one of these?'},evening:{title:'Pillar Post',time:'15 min',task:'Write a post that sits squarely in one of your 3 pillars.',action:'Post it. Pillar content builds trust faster than random content.'}},
+      {theme:'Week 1 Clarity Review',insight:'A week of focused writing reveals more than a year of scattered posting.',morning:{title:'What\'s Clearer?',time:'15 min',task:'Compare Day 1 content to Day 7 content. What is visibly more specific and focused?',action:'Write 3 changes you notice.'},evening:{title:'Your Niche Statement Final',time:'10 min',task:'Revisit your "I help…" statement from Day 3. Refine it one more time.',action:'This is the sentence that opens every introduction you give for the next 30 days.'}},
+      {theme:'Transformation Statement',insight:'Before and after is the oldest, most powerful story structure in the world.',morning:{title:'Write the Before and After',time:'20 min',task:'Write a clear before/after transformation for your ideal client — what does life look like before and after your help?',action:'Make it specific, tangible, and true.'},evening:{title:'Post It',time:'10 min',task:'Post your transformation statement as content today.',action:'This is one of your most important pieces. It tells people exactly what you offer.'}},
+      {theme:'FAQ Post',insight:'The question she keeps asking is the content she keeps looking for.',morning:{title:'Answer the First Question',time:'20 min',task:'What is the one question your ideal client always asks before she is ready to work with you? Answer it fully.',action:'Post it. This content will be found by the people who need it most.'},evening:{title:'Search Test',time:'15 min',task:'Go to your platform\'s search and type in your ideal client\'s most common problem.',action:'What are you seeing? Is your content showing up? What is? Use these insights.'}},
+      {theme:'Writing to One',insight:'A message written for one person is felt by thousands like her.',morning:{title:'Dear [Name]…',time:'20 min',task:'Write your next post as a letter — "Dear [your ideal client\'s name]…" — directly addressing one specific struggle.',action:'Remove the "Dear [name]" line before posting. The intimacy stays.'},evening:{title:'Engagement Study',time:'15 min',task:'Look at your most engaged post from the past 10 days. Who responded?',action:'Are these your ideal clients? If yes — keep going. If no — what does that tell you?'}},
+      {theme:'Bio Clarity',insight:'Your bio is the first thing she reads. Make it work.',morning:{title:'Rewrite Your Bio',time:'20 min',task:'Edit your bio so it speaks directly to your ideal client — who you help, what they get, and what to do next.',action:'Update it on every platform today.'},evening:{title:'New Follower Journey',time:'10 min',task:'Imagine a new follower arriving at your profile today. Walk through what they see.',action:'Does your bio, pinned post, and recent content all tell the same story?'}},
+      {theme:'The Result Post',insight:'Lead with the outcome. The method is secondary.',morning:{title:'Outcome First',time:'15 min',task:'Write a post that opens with the result your ideal client can get — before you mention how.',action:'People buy outcomes, not processes. Lead accordingly.'},evening:{title:'Mid-Point Message Audit',time:'15 min',task:'Read your last 12 posts. What does your feed say you\'re about?',action:'Write a one-sentence summary of what a stranger would think your account is for.'}},
+      {theme:'Content Series',insight:'A series teaches your audience to come back.',morning:{title:'Series Part 1',time:'20 min',task:'Start a 3-part content series built entirely around your ideal client\'s core challenge.',action:'Post Part 1 today. Tell them it\'s a series.'},evening:{title:'Her Response',time:'10 min',task:'Check the response. Is your ideal client responding?',action:'Comments that say "this is me" mean your message is landing. Note them.'}},
+      {theme:'Mid-Point Review',insight:'Halfway through, your message should be noticeably sharper than Day 1.',morning:{title:'Two-Week Comparison',time:'15 min',task:'Read your Day 1 post and your most recent post side by side.',action:'Write down 3 specific improvements in clarity and focus.'},evening:{title:'Plan Week 3',time:'15 min',task:'Plan Week 3 entirely using your 3 content pillars.',action:'Every post this week speaks to your ideal client. No exceptions.'}},
+      {theme:'The You Post',insight:'Speaking directly to her in second person makes her feel you wrote it for her alone.',morning:{title:'Write in Second Person',time:'15 min',task:'Write an entire post using "you" — "You know that feeling when…" Speak directly to your ideal client\'s experience.',action:'The more specific you are, the more people say "that\'s me."'},evening:{title:'Series Part 2',time:'15 min',task:'Post the second part of your content series from Day 13.',action:'Remind your audience this is a series. Number it.'}},
+      {theme:'The Misconception Post',insight:'Correcting a wrong belief is one of the highest-value things you can create.',morning:{title:'Set the Record Straight',time:'20 min',task:'Write a post that addresses a common misconception your ideal client holds — about your topic, about what\'s possible, about themselves.',action:'Starting with "If you think [X]…" is an instant hook.'},evening:{title:'Audience Language Mining',time:'10 min',task:'Read through comments, DMs, or messages from your audience this month.',action:'Highlight the phrases they use repeatedly. These go directly into your future content.'}},
+      {theme:'Day in Her Life',insight:'When you know her day, you can write for her day.',morning:{title:'Her Tuesday',time:'20 min',task:'Write a short piece describing a day in your ideal client\'s life — from her perspective, through your lens.',action:'The more accurate this is, the more she thinks "she gets me."'},evening:{title:'Series Part 3',time:'15 min',task:'Complete your 3-part series today.',action:'Post it. A completed series positions you as a thorough, trustworthy expert.'}},
+      {theme:'CTA Clarity',insight:'A vague call to action is a missed opportunity.',morning:{title:'Audit Your CTAs',time:'15 min',task:'Look at your last 10 posts. How specific is each call to action?',action:'Rewrite the 3 weakest ones. Every CTA should name exactly what to do and why.'},evening:{title:'Three-Week Message Review',time:'15 min',task:'What is your message now, in one sentence? How has it sharpened since Day 1?',action:'Write both versions. The gap is your progress.'}},
+      {theme:'Aspiration Post',insight:'Show people the future they\'re working toward.',morning:{title:'Paint the After',time:'20 min',task:'Write a vivid, specific description of where your ideal client could be in 3 months with your help.',action:'Make it real and tangible — not vague inspiration. Specific outcomes only.'},evening:{title:'Week 4 Prep',time:'10 min',task:'You\'re entering the mastery phase. Write down what you want your message to fully express by Day 30.',action:'What do you want your ideal client to know, feel, and do after following you for a month?'}},
+      {theme:'Platform Alignment',insight:'The best message in the wrong room reaches no one.',morning:{title:'Is Your Platform Right?',time:'20 min',task:'Honestly assess whether your chosen platform is where your ideal client actually spends time.',action:'If yes — go deeper. If no — write down what you\'ll do about it.'},evening:{title:'Voice Note Research',time:'15 min',task:'Go into 3 communities or groups where your ideal client hangs out. Observe what she asks, says, struggles with.',action:'One question from this research becomes tomorrow\'s post.'}},
+      {theme:'Your Signature Framework',insight:'A framework you can name is a tool people remember.',morning:{title:'Create Your 3-Step Process',time:'25 min',task:'Name the 3 steps you take clients through in your work. Give the framework a title.',action:'Post it. Your framework is your intellectual property and your most teachable content.'},evening:{title:'Offer Language Check',time:'15 min',task:'Read your offer page or how you describe your service. Does it use the same language as your content?',action:'Consistency between content and offer builds trust faster than anything.'}},
+      {theme:'Authority Post',insight:'The post that makes you feel slightly exposed is usually the one that earns the most respect.',morning:{title:'Write Your Deepest Understanding',time:'25 min',task:'Write the post that most clearly shows you understand your ideal client\'s world — her fears, her frustrations, her hopes — better than anyone else does.',action:'Post it. This is your authority piece.'},evening:{title:'Referral Language',time:'15 min',task:'Write out exactly what your ideal client would say to a friend when recommending you.',action:'Use these exact words in your bio, offers, and future content.'}},
+      {theme:'The Vision Post',insight:'People need to see where they\'re going before they\'ll take a step toward it.',morning:{title:'Where Will She Be?',time:'20 min',task:'Write a post describing where your ideal client will be in one year with your help — specific, vivid, and true.',action:'Post it. A vision clearly painted becomes a goal clearly set.'},evening:{title:'Reach Out',time:'15 min',task:'Send a personal message to 3 people who have engaged most with your content this month.',action:'No pitch. Just a genuine thank-you and a question about what they need.'}},
+      {theme:'The Consistent Voice',insight:'Being consistent is not about being repetitive. It\'s about being recognisable.',morning:{title:'Voice Audit',time:'20 min',task:'Read back 5 posts from the past 2 weeks. Do they all sound like the same person?',action:'Identify the 3 qualities of your voice that are strongest. Name them.'},evening:{title:'Month 2 Language',time:'15 min',task:'Write a one-sentence mission statement for your content in Month 2.',action:'This is the north star that every post in Month 2 points toward.'}},
+      {theme:'The Testimonial',insight:'Her words about you are more powerful than yours about you.',morning:{title:'Request a Quote',time:'15 min',task:'Ask 3 clients or followers for a short quote about what your content or work has given them.',action:'Send the messages. Real language from real people is your most powerful marketing.'},evening:{title:'Content Strategy Summary',time:'15 min',task:'Write out your core content strategy in 5 bullet points. Simple enough to explain in 2 minutes.',action:'This is how you brief anyone who ever helps you create content.'}},
+      {theme:'Message Clarity: Final',insight:'If she read your content for 7 days, what would she know, feel, and want to do?',morning:{title:'The Full Audit',time:'25 min',task:'Review your last 30 days of content as a stranger would. Write down what message comes through most clearly.',action:'Is that the message you intended? Adjust if not.'},evening:{title:'Shareable Content',time:'15 min',task:'Write a post so clear and useful that your ideal client would share it with someone exactly like her.',action:'Post it. Ask your audience to share it if it helps them.'}},
+      {theme:'Legacy Message',insight:'The clearest voice in the room is not the loudest. It\'s the most consistent.',morning:{title:'Your Manifesto',time:'25 min',task:'Write the post that most completely captures what you believe, who you serve, and what you stand for.',action:'This is your cornerstone piece. Pin it.'},evening:{title:'Month 2 Commitments',time:'15 min',task:'Write 3 message commitments for Month 2. What will you always speak to? What will you no longer dilute your message with?',action:'Write them down. Sign them.'}},
+      {theme:'Second to Last',insight:'Clarity is not a destination. It\'s a daily practice you\'ve now built.',morning:{title:'Document What You Know',time:'20 min',task:'Write out everything you now know about your ideal client that you didn\'t know on Day 1.',action:'Save this. It is your most valuable business document.'},evening:{title:'Bio Final',time:'15 min',task:'Do one final review of your bio across all platforms.',action:'It should now be unmistakably clear. If anything is vague, cut it.'}},
+      {theme:'Day 30',insight:'You found your one person. Now everything you create is a conversation with her.',morning:{title:'Your Clear Message',time:'20 min',task:'Write your single, clear message in one sentence. This is your mission statement.',action:'Save it. Use it. Let it anchor everything in Month 2.'},evening:{title:'Set Month 2 Intentions',time:'15 min',task:'Write 3 intentions for Month 2. Not goals. Intentions — the way you want to show up for her.',action:'You have clarity now. Use it.'}}
+    ]
+  }
+};
+
+// ── WEEK LABELS ────────────────────────────────────────────────────────────────
+const WEEK_LABELS = [
+  'Week 1 · Quick Wins',
+  'Week 2 · Building Momentum',
+  'Week 3 · Deepening the Work',
+  'Week 4 · Mastery'
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let typeKey   = '';
+let guide     = null;
+let progress  = {};   // { completedDays:[], startDate, lastCompleted }
+let currentDay = 1;
+let currentTask = 'morning';
+
+function storageKey() { return `sgp_${typeKey}`; }
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(storageKey());
+    if (raw) progress = JSON.parse(raw);
+    else      progress = { completedDays: [], startDate: null, lastCompleted: null };
+  } catch(e) {
+    progress = { completedDays: [], startDate: null, lastCompleted: null };
+  }
+}
+
+function saveProgress() {
+  localStorage.setItem(storageKey(), JSON.stringify(progress));
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  typeKey = params.get('type');
+  // After Stripe redirect there's no ?type= — read it from localStorage instead
+  if (!typeKey) {
+    try { typeKey = localStorage.getItem('sgp_pending_type'); } catch(e) {}
+  }
+  if (!typeKey || !TYPES[typeKey]) typeKey = 'invisible-poster';
+  guide = TYPES[typeKey];
+  loadProgress();
+  applyTypeColors();
+  renderWelcome();
+
+  if (progress.startDate && progress.completedDays.length > 0) {
+    const next = nextUnlockedDay();
+    currentDay = next;
+    showDayView(currentDay);
+  }
+}
+
+function applyTypeColors() {
+  document.documentElement.style.setProperty('--type-color', guide.color);
+  document.documentElement.style.setProperty('--type-light', guide.light);
+}
+
+// ── WELCOME ────────────────────────────────────────────────────────────────────
+function renderWelcome() {
+  document.getElementById('topBadge').textContent = guide.label;
+  document.getElementById('welcomeTypeLabel').textContent = guide.label;
+  document.getElementById('welcomeSub').textContent = guide.tagline + ' Your personalised 30-day guide is ready. Each day unlocks the next.';
+
+  const ph = document.getElementById('welcomePhases');
+  ph.innerHTML = guide.phases.map(p => `
+    <div class="phase-card">
+      <div class="phase-week">${p.week}</div>
+      <div class="phase-title">${p.title}</div>
+      <div class="phase-desc">${p.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ── START ──────────────────────────────────────────────────────────────────────
+function startGuide() {
+  if (!progress.startDate) progress.startDate = new Date().toISOString();
+  saveProgress();
+  currentDay = nextUnlockedDay();
+  showDayView(currentDay);
+}
+
+function nextUnlockedDay() {
+  for (let d = 1; d <= 30; d++) {
+    if (!progress.completedDays.includes(d)) return d;
+  }
+  return 30;
+}
+
+// ── DAY VIEW ───────────────────────────────────────────────────────────────────
+function showDayView(dayNum) {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('complete-screen').style.display = 'none';
+  document.getElementById('dayview').style.display = 'block';
+  currentDay = dayNum;
+  renderDay(dayNum);
+  updateStats();
+  renderGrid();
+  window.scrollTo(0,0);
+}
+
+function renderDay(dayNum) {
+  const d = guide.days[dayNum - 1];
+  const weekIdx = Math.floor((dayNum - 1) / 7);
+
+  document.getElementById('dayWeekLabel').textContent = `Day ${dayNum} of 30 · ${WEEK_LABELS[weekIdx]}`;
+  document.getElementById('dayTheme').textContent = d.theme;
+  document.getElementById('dayInsight').textContent = `"${d.insight}"`;
+
+  document.getElementById('mTitle').textContent    = d.morning.title;
+  document.getElementById('mDuration').textContent = d.morning.time;
+  document.getElementById('mBody').textContent     = d.morning.task;
+  document.getElementById('mAction').textContent   = d.morning.action;
+
+  document.getElementById('eTitle').textContent    = d.evening.title;
+  document.getElementById('eDuration').textContent = d.evening.time;
+  document.getElementById('eBody').textContent     = d.evening.task;
+  document.getElementById('eAction').textContent   = d.evening.action;
+
+  const isDone = progress.completedDays.includes(dayNum);
+  const btn = document.getElementById('completeBtn');
+  btn.textContent = isDone ? '✓ Day Complete' : '✓ Mark Day Complete';
+  btn.className = isDone ? 'btn-complete done' : 'btn-complete';
+
+  const hour = new Date().getHours();
+  showTask(hour < 14 ? 'morning' : 'evening');
+  showStreakBanner();
+}
+
+function showTask(which) {
+  currentTask = which;
+  document.getElementById('taskMorning').classList.toggle('hidden', which !== 'morning');
+  document.getElementById('taskEvening').classList.toggle('hidden', which !== 'evening');
+  document.getElementById('btnMorning').classList.toggle('active', which === 'morning');
+  document.getElementById('btnEvening').classList.toggle('active', which === 'evening');
+}
+
+// ── STREAK ─────────────────────────────────────────────────────────────────────
+function showStreakBanner() {
+  const streak = calcStreak();
+  const banner = document.getElementById('streakBanner');
+  if (streak >= 3) {
+    banner.classList.remove('hidden');
+    document.getElementById('streakMsg').textContent = `${streak}-day streak!`;
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
+function calcStreak() {
+  const cd = [...progress.completedDays].sort((a,b)=>b-a);
+  if (!cd.length) return 0;
+  let streak = 1;
+  for (let i = 1; i < cd.length; i++) {
+    if (cd[i-1] - cd[i] === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+// ── COMPLETE ───────────────────────────────────────────────────────────────────
+function completeDay() {
+  if (progress.completedDays.includes(currentDay)) return;
+  progress.completedDays.push(currentDay);
+  progress.lastCompleted = new Date().toISOString();
+  saveProgress();
+
+  if (progress.completedDays.length === 30) {
+    showCompletion();
+    return;
+  }
+
+  const btn = document.getElementById('completeBtn');
+  btn.textContent = '✓ Day Complete';
+  btn.className = 'btn-complete done';
+
+  updateStats();
+  renderGrid();
+  showStreakBanner();
+
+  setTimeout(() => {
+    const next = nextUnlockedDay();
+    showDayView(next);
+  }, 800);
+}
+
+// ── STATS ──────────────────────────────────────────────────────────────────────
+function updateStats() {
+  const done = progress.completedDays.length;
+  document.getElementById('statDay').textContent    = `${done}/30`;
+  document.getElementById('statStreak').textContent = calcStreak();
+  document.getElementById('statPct').textContent    = Math.round(done/30*100)+'%';
+}
+
+// ── GRID ───────────────────────────────────────────────────────────────────────
+function renderGrid() {
+  const grid = document.getElementById('dayGrid');
+  const nextDay = nextUnlockedDay();
+  let html = '';
+
+  for (let w = 0; w < 4; w++) {
+    const phase = guide.phases[w];
+    html += `<div class="week-group"><div class="week-label">${phase.week} · ${phase.title}</div><div class="day-dots">`;
+    for (let d = w*7+1; d <= w*7+7 && d <= 30; d++) {
+      let cls = 'locked';
+      if (progress.completedDays.includes(d)) cls = 'done';
+      else if (d === nextDay || d === currentDay) cls = 'active';
+      else if (d < nextDay) cls = 'available';
+      const click = (cls === 'done' || cls === 'active' || cls === 'available')
+        ? `onclick="showDayView(${d})"` : '';
+      html += `<div class="day-dot ${cls}" ${click}>${d}</div>`;
+    }
+    html += '</div></div>';
+  }
+  grid.innerHTML = html;
+}
+
+// ── COMPLETION ─────────────────────────────────────────────────────────────────
+function showCompletion() {
+  document.getElementById('dayview').style.display = 'none';
+  document.getElementById('complete-screen').style.display = 'block';
+  document.getElementById('completeSub').textContent =
+    '30 days. You showed up, you did the work. You are not the same person who started Day 1. That is not small — that is everything.';
+  window.scrollTo(0,0);
+}
+
+function resetGuide() {
+  progress = { completedDays: [], startDate: null, lastCompleted: null };
+  saveProgress();
+  document.getElementById('complete-screen').style.display = 'none';
+  document.getElementById('welcome').style.display = 'block';
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

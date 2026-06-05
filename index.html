@@ -193,7 +193,12 @@
 <div id="app"></div>
 
 <script>
-var LARUSHCA_URL = 'https://www.skool.com/techconfident/classroom';
+var LARUSHCA_URL  = 'https://www.skool.com/techconfident/classroom';
+var STRIPE_GUIDE_URL = 'YOUR_STRIPE_PAYMENT_LINK_HERE'; // ← paste your Stripe Payment Link here
+
+// Guide type slugs mapped to quiz result keys
+var GUIDE_TYPES = { I: 'invisible-poster', T: 'tech-tangled', F: 'frozen-starter', U: 'unclear-communicator' };
+var GUIDE_NAMES = { I: 'The Invisible Poster Plan', T: 'The Tech-Tangled Creator Plan', F: 'The Frozen Starter Plan', U: 'The Unclear Communicator Plan' };
 
 var QUESTIONS = [
   {
@@ -380,6 +385,10 @@ function renderStart() {
     + '</div>';
 }
 
+function featurePill(text) {
+  return '<span style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:11px;font-weight:600;padding:5px 12px;border-radius:99px;letter-spacing:.03em;">' + text + '</span>';
+}
+
 function resonanceStrip(icon, text, sub) {
   return '<div class="resonance-strip">'
     + '<span class="resonance-icon">' + icon + '</span>'
@@ -426,6 +435,8 @@ function renderQuiz() {
 function renderResult() {
   var key = getResultKey();
   var r   = RESULTS[key];
+  // Save type so guide.html can read it after Stripe redirect
+  try { localStorage.setItem('sgp_pending_type', GUIDE_TYPES[key]); } catch(e) {}
 
   var tips = r.tips.map(function(t) {
     return '<div class="tip-row"><span class="tip-dot"></span><span>' + t + '</span></div>';
@@ -454,6 +465,16 @@ function renderResult() {
     + tips
 
     + '<div class="divider"></div>'
+
+    + '<div style="background:linear-gradient(135deg,#1A1007 0%,#3D2270 100%);border-radius:16px;padding:28px 24px;margin-bottom:14px;">'
+    + '<p style="font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px;">Your next step</p>'
+    + '<p style="font-family:\'Playfair Display\',serif;font-size:20px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:10px;">' + GUIDE_NAMES[key] + '</p>'
+    + '<p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.75;margin-bottom:20px;">A done-for-you, 30-day interactive guide built for exactly your blocker. One task in the morning, one in the evening — each day unlocks the next. No guessing. Just action.</p>'
+    + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">'
+    + featurePill('30 daily tasks') + featurePill('Morning + evening') + featurePill('Unlocks day by day') + featurePill('Progress tracking')
+    + '</div>'
+    + '<a class="btn-orange" href="' + STRIPE_GUIDE_URL + '" target="_blank" rel="noopener" style="text-decoration:none;background:#2AACAC;">Get My 30-Day Plan &rarr;</a>'
+    + '</div>'
 
     + '<div class="larushca-box">'
     + '<p style="font-family:\'Playfair Display\',serif;font-size:18px;font-weight:600;color:#1A1007;margin-bottom:8px;">Want personalised support?</p>'
