@@ -194,9 +194,7 @@
     .result-inner { max-width: 520px; margin: 0 auto; padding: 48px 24px 80px; width: 100%; }
     .result-badge { display: inline-flex; align-items: center; gap: 7px; border-radius: 99px; padding: 5px 13px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
 
-    /* Larushca box */
-    .larushca-box { background: #F5EAE0; border: 1.5px solid rgba(197,168,105,.3); border-radius: 14px; padding: 22px 22px 20px; margin-bottom: 14px; }
-    .author-box { background: #F0E5D8; border-radius: 12px; padding: 18px 20px; margin-top: 16px; font-size: 13px; color: #8C7068; line-height: 1.65; text-align: center; }
+.author-box { background: #F0E5D8; border-radius: 12px; padding: 18px 20px; margin-top: 16px; font-size: 13px; color: #8C7068; line-height: 1.65; text-align: center; }
     .author-box strong { color: #3D2920; font-weight: 600; display: block; margin-bottom: 3px; }
 
     /* Gold divider accent */
@@ -213,7 +211,6 @@
 <div id="app"></div>
 
 <script>
-var LARUSHCA_URL  = 'https://www.skool.com/techconfident/classroom';
 var STRIPE_GUIDE_URL = 'https://stan.store/builtbymk/p/your-30day-marketing-plan';
 
 // Guide type slugs mapped to quiz result keys
@@ -399,7 +396,6 @@ function renderStart() {
     + howRow('1', 'Answer 6 honest questions', 'No fluff — each question is written around what\'s actually happening for women in online business right now.')
     + howRow('2', 'We identify your real blocker', 'Not a generic result. The quiz maps your answers to one of four specific patterns that hold people back.')
     + howRow('3', 'You get your super power + three next moves', 'Every blocker has a flip side. You\'ll leave with clarity and a clear starting point.')
-    + howRow('4', 'Optional: get 1-1 support from Larushca', 'If you want to go deeper, Larushca offers free calls inside the community to help you work through it.')
     + '<div style="margin-top:36px;">'
     + '<button class="btn-primary" id="btn-start2">Take the free quiz <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></button>'
     + '</div>'
@@ -497,12 +493,6 @@ function renderResult() {
     + featurePill('30 daily tasks') + featurePill('Morning + evening') + featurePill('Unlocks day by day') + featurePill('Progress tracking')
     + '</div>'
     + '<a class="btn-orange" href="' + STRIPE_GUIDE_URL + '" target="_blank" rel="noopener" style="text-decoration:none;background:#2AACAC;">Get My 30-Day Plan &rarr;</a>'
-    + '</div>'
-
-    + '<div class="larushca-box">'
-    + '<p style="font-family:\'Playfair Display\',serif;font-size:18px;font-weight:600;color:#1A1007;margin-bottom:8px;">Want personalised support?</p>'
-    + '<p style="font-size:16px;color:#6B5047;line-height:1.78;margin-bottom:18px;">Larushca Fourie, the Tech Confident Community leader, offers free 1-1 calls to help members work through exactly this. If your result resonated, it\'s worth a conversation.</p>'
-    + '<a class="btn-orange" href="' + LARUSHCA_URL + '" target="_blank" rel="noopener" style="text-decoration:none;">Book a Free Call with Larushca</a>'
     + '</div>'
 
     + '<div style="margin-top:12px;">'
